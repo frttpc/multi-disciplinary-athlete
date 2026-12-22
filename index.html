@@ -33,7 +33,19 @@ button:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
 .bell{width:clamp(96px,26vw,150px);height:auto;display:block;margin-bottom:-14px}
 .resume{margin:18px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;width:100%;text-align:left;min-height:56px}
 .resume b{font-weight:600}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding-block:24px 40px}
+.list{padding-block:8px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.c-mob{--c:light-dark(#4f7d62,#93c0a3)}.c-str{--c:light-dark(#a35f48,#d69a82)}.c-car{--c:light-dark(#46708f,#93b7d1)}.c-pow{--c:light-dark(#7a6290,#b9a3cc)}
+.cat{margin-top:22px}
+.ch{font-size:28px;color:var(--c);display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.ch small{font-family:Barlow,sans-serif;font-size:15px;font-weight:500;color:var(--mute)}
+.cat .wc{background:color-mix(in srgb,var(--c) 9%,var(--bg));border-color:color-mix(in srgb,var(--c) 30%,var(--bg))}
+.cat .pill{background:var(--c);color:var(--bg)}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px;margin-top:12px}
+.lv{min-height:48px;border-radius:12px;background:var(--c);color:var(--bg);font-weight:600;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.lv small{font-weight:500;font-size:13px;opacity:.85}
+.pc{font-weight:600;color:var(--c,var(--steel));margin:4px 0 2px}
+.chip.lvc[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--bg)}
 .wc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:120px}
 .wc:active{transform:scale(.985)}
 .wc .top{display:flex;justify-content:space-between;align-items:start;gap:8px}
@@ -67,7 +79,7 @@ button:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
 .prog{height:6px;background:var(--card);border-radius:3px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 0;gap:6px;min-height:0;border-radius:24px;margin:12px 0}
-.lab{font-weight:600;color:var(--steel);font-size:17px;min-height:1.5em}
+.lab{font-weight:600;color:var(--c,var(--steel));font-size:17px;min-height:1.5em}
 .exn{font-size:clamp(32px,9vw,50px);text-wrap:balance}
 .big{font-family:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(96px,30vw,168px);line-height:1;font-variant-numeric:tabular-nums}
 .big.s{font-size:clamp(64px,18vw,104px)}
@@ -149,7 +161,7 @@ svg line,svg polyline{stroke-linecap:round;stroke-linejoin:round;fill:none}
 <section id="prev" class="view">
   <div class="pad"><div class="wrap">
     <div class="bar"><button class="ib" data-act="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
-    <h1 class="ph" id="pt"></h1>
+    <div class="pc" id="pc"></div><h1 class="ph" id="pt"></h1>
     <p class="note" id="pn"></p>
     <div class="chips" id="pv"></div>
     <div id="pl"></div>
@@ -338,7 +350,7 @@ const W=[
  {n:'Chin tucks',r:10,c:'Slide your head straight back, hold 2 s. Eyes level.'},
  {n:'Calf stretch at wall',t:30,lr:1,c:'Back heel down, back knee straight, lean into the wall.'},
  {n:'Deep squat hold',t:45,c:'Heels down, chest up. Hold something if you need to.'}]}]},
-{id:'kbl',n:'Light kettlebell',m:'25 min',tag:'Easy day · rotation',note:'10 kg. Smooth and controlled, never rushed. Round rest is automatic.',b:[
+{id:'kbl',n:'Kettlebell \u00b7 Easy',m:'25 min',tag:'Easy day · rotation',note:'10 kg. Smooth and controlled, never rushed. Round rest is automatic.',b:[
  {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Bell close around your head, ribs down.'},{n:'Hip hinge',r:10,c:'Hands on hips, push hips back, flat back.'},{n:'Goblet squat hold',t:30,c:'Sit deep, elbows push knees out.'}]},
  {h:'Rotation circuit',R:3,gap:15,rr:75,i:[
   {n:'Goblet squat',r:10,c:'Chest up, full depth, drive through heels.'},
@@ -349,7 +361,7 @@ const W=[
   {n:'One-arm row',r:10,e:'each side',c:'Pull to your hip, no twisting.'},
   {n:'Dead bug',r:8,e:'each side',c:'Low back pressed to the floor. Slow.'}]},
  {h:'Finish',i:[{n:'Suitcase carry',s:2,r:'30 m',e:'each side',rest:30,c:'Bell at your side, stand tall, don’t lean.'}]}]},
-{id:'kbm',n:'Medium kettlebell',m:'45 min',tag:'Strength B day',note:'RPE 6–7: finish each set with 3–4 reps left. Move to 16 kg when sets feel easy.',b:[
+{id:'kbm',n:'Kettlebell \u00b7 Medium',m:'45 min',tag:'Strength B day',note:'RPE 6–7: finish each set with 3–4 reps left. Move to 16 kg when sets feel easy.',b:[
  {h:'Warm-up',gap:10,i:[{n:'Cat-cow',t:30,c:'Slow, breathe.'},{n:'Glute bridge',r:10,c:'Pause at the top.'},{n:'Band pull-aparts',r:15,c:'Squeeze shoulder blades.'},{n:'Kettlebell halo',r:5,e:'each way',c:'Ribs down, bell close.'},{n:'Jump rope',t:60,c:'Easy bounce, stay light.'}]},
  {h:'Strength',i:[
   {n:'Kettlebell swing',s:4,r:12,rest:60,c:'Snap the hips. Bell floats to chest height.'},
@@ -382,6 +394,12 @@ const W=[
 {id:'plyo',n:'Plyo primer',m:'8 min',tag:'From week 3',note:'Do it before Strength A or B. Land softly and quietly.',b:[
  {h:'Plyos',i:[{n:'Pogo hops',s:2,r:10,rest:45,c:'Stiff ankles, quick quiet bounces.'},{n:'Snap-downs',s:2,r:5,rest:45,c:'Arms up, snap into an athletic stance. Stick it.'},{n:'Low skips',s:2,r:'20 m',rest:45,c:'Light and rhythmic, tall posture.'}]}]}];
 const byId=Object.fromEntries(W.map(w=>[w.id,w]));
+const CATS=[
+ {id:'mob',n:'Mobility',d:'Calm, loosen up',g:[{w:'mob'},{w:'desk'}]},
+ {id:'str',n:'Strength',d:'Kettlebell and bodyweight',g:[{n:'Kettlebell',m:'Easy 25 min \u00b7 Medium 45 min',d:'Halos, around-the-worlds, chops, swings, windmills',lv:[['Easy','kbl'],['Medium','kbm']]},{w:'sta'}]},
+ {id:'car',n:'Cardio',d:'Heart and lungs',g:[{w:'run'},{w:'rope'}]},
+ {id:'pow',n:'Power',d:'Springy and quick',g:[{w:'plyo'}]}];
+const catOf={},grpOf={};CATS.forEach(c=>c.g.forEach(g=>(g.lv?g.lv.map(l=>l[1]):[g.w]).forEach(id=>{catOf[id]=c;if(g.lv)grpOf[id]=g})));
 const DAY=[['Sunday: rest. An easy walk is fine.',[]],['Monday: Strength A',['sta','desk']],['Tuesday: walk or run-walk',['run','desk']],['Wednesday: mobility and jump rope',['mob','rope','desk']],['Thursday: Strength B, medium kettlebell',['kbm','desk']],['Friday: walk or run-walk',['run','desk']],['Saturday: long easy outing, hike or a game',[]]];
 const $=s=>document.querySelector(s);
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -423,8 +441,12 @@ function tmLabel(){document.querySelectorAll('[data-act=tmode]').forEach(b=>{b.t
 function home(){
   const d=new Date().getDay(),[line,ids]=DAY[d];
   $('#today').textContent='Today is '+line;
-  $('#list').innerHTML=W.map(w=>{const its=[...new Set(blocksOf(w,0).flatMap(b=>b.i.map(i=>i.n)))];
-    return `<button class="wc" data-w="${w.id}"><div class="top"><h2>${w.n}</h2>${ids.includes(w.id)?'<span class="pill">Today</span>':''}</div><div class="meta">${w.m} · ${w.tag}</div><div class="moves">${w.v?'Week 1 to 8 progressions, timed intervals':its.join(', ')}</div></button>`}).join('');
+  const pill=on=>on?'<span class="pill">Today</span>':'';
+  const card=w=>{const its=[...new Set(blocksOf(w,0).flatMap(b=>b.i.map(i=>i.n)))];
+    return `<button class="wc" data-w="${w.id}"><div class="top"><h2>${w.n}</h2>${pill(ids.includes(w.id))}</div><div class="meta">${w.m} \u00b7 ${w.tag}</div><div class="moves">${w.v?'Week 1 to 8 progressions, timed intervals':its.join(', ')}</div></button>`};
+  const grp=g=>`<div class="wc"><div class="top"><h2>${g.n}</h2>${pill(g.lv.some(l=>ids.includes(l[1])))}</div><div class="meta">${g.m}</div><div class="moves">${g.d}</div><div class="lvs">${g.lv.map(([l,id])=>`<button class="lv" data-w="${id}">${l}<small>${byId[id].m}</small></button>`).join('')}</div></div>`;
+  $('#list').innerHTML=CATS.map(c=>`<section class="cat c-${c.id}"><h2 class="ch">${c.n}<small>${c.d}</small></h2><div class="grid">${c.g.map(g=>g.lv?grp(g):card(byId[g.w])).join('')}</div></section>`).join('');
+  document.body.className='';
   const sv=ls.get('kb_run');
   if(sv&&byId[sv.id]&&Date.now()-sv.at<6*3600e3){const w=byId[sv.id],n=flat(blocksOf(w,sv.vi),!!sv.tm).cards.length;
     $('#resume').innerHTML=`<button class="resume" data-act="resume"><span>Resume <b>${w.n}</b>, step ${Math.min(sv.i+1,n)} of ${n}</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>`}
@@ -439,8 +461,10 @@ function listHTML(w,vi,cur){
 
 function preview(id){
   curW=byId[id];curV=curW.v?(ls.get('kb_v_'+id)??0):0;
+  const ct=catOf[id],gp=grpOf[id];document.body.className='c-'+ct.id;
+  $('#pc').textContent=ct.n+(gp?' \u00b7 '+gp.n:'');
   $('#pt').textContent=curW.n;$('#pn').textContent=curW.m+' · '+curW.note;
-  $('#pv').innerHTML=curW.v?curW.v.map((v,i)=>`<button class="chip" data-v="${i}" aria-pressed="${i===curV}">${v.l}</button>`).join(''):'';
+  $('#pv').innerHTML=curW.v?curW.v.map((v,i)=>`<button class="chip lvc" data-v="${i}" aria-pressed="${i===curV}">${v.l}</button>`).join(''):gp?gp.lv.map(([l,w])=>`<button class="chip lvc" data-w="${w}" aria-pressed="${w===id}">${l}</button>`).join(''):'';
   $('#pl').innerHTML=listHTML(curW,curV);tmLabel();
   show('prev');
 }
@@ -452,7 +476,7 @@ async function lock(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.requ
 function sndIcon(){$('#sndb').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/>${snd?'<path d="M17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`}
 
 function start(w,vi,from,t0,sets){
-  unlock();lock();
+  unlock();lock();document.body.className='c-'+catOf[w.id].id;
   S={w,vi,cards:flat(blocksOf(w,vi),TM).cards,i:0,ph:'work',run:false,end:0,rem:0,t0:t0||Date.now(),sets:sets||0,lb:0,mini:null};
   $('#wn').textContent=w.n+(w.v?' · '+w.v[vi].l:'');sndIcon();tmLabel();
   show('play');enter(Math.min(from||0,S.cards.length-1),false);

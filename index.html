@@ -35,7 +35,7 @@ button:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
 .resume b{font-weight:600}
 .list{padding-block:8px 40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.c-mob{--c:light-dark(#4f7d62,#93c0a3)}.c-str{--c:light-dark(#a35f48,#d69a82)}.c-car{--c:light-dark(#46708f,#93b7d1)}.c-pow{--c:light-dark(#7a6290,#b9a3cc)}
+.c-mob{--c:light-dark(#4f7d62,#93c0a3)}.c-str{--c:light-dark(#a35f48,#d69a82)}.c-car{--c:light-dark(#46708f,#93b7d1)}.c-pow{--c:light-dark(#7a6290,#b9a3cc)}.c-cor{--c:light-dark(#8a6d2f,#d2b674)}
 .cat{margin-top:22px}
 .ch{font-size:28px;color:var(--c);display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
 .ch small{font-family:Barlow,sans-serif;font-size:15px;font-weight:500;color:var(--mute)}
@@ -112,7 +112,7 @@ button:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
 textarea{width:100%;min-height:150px;font:15px/1.5 Barlow,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 .sec{min-height:52px;border-radius:14px;border:1px solid var(--line);font-weight:600;width:100%}
 svg line,svg polyline{stroke-linecap:round;stroke-linejoin:round;fill:none}
-.ink{stroke:var(--ink)}.far{stroke:color-mix(in srgb,var(--ink) 35%,var(--bg))}.hd{fill:var(--ink)}.kb{fill:var(--acc)}.kbh{fill:none;stroke:var(--acc);stroke-width:3.5}.floor{stroke:var(--line);stroke-width:2}.prop{fill:color-mix(in srgb,var(--steel) 30%,var(--bg))}.propl,.band{stroke:var(--steel)}.rope{fill:none;stroke:var(--steel);stroke-width:2.5}
+.ink{stroke:var(--ink)}.far{stroke:color-mix(in srgb,var(--ink) 35%,var(--bg))}.hd{fill:var(--ink)}.kb{fill:var(--acc)}.kbh{fill:none;stroke:var(--acc);stroke-width:3.5}.floor{stroke:var(--line);stroke-width:2}.prop{fill:color-mix(in srgb,var(--steel) 30%,var(--bg))}.propl,.band{stroke:var(--steel)}.rope{fill:none;stroke:var(--steel);stroke-width:2.5}.loop{stroke:light-dark(#b8487a,#e48ab2)}.roll{fill:color-mix(in srgb,var(--steel) 70%,var(--bg))}.wt{fill:light-dark(#c98a12,#e8b04a)}
 .stage.rest .ink{stroke:var(--on)}.stage.rest .hd{fill:var(--on)}.stage.rest .kb{fill:#fff}.stage.rest .kbh{stroke:#fff}.stage.rest .far{stroke:color-mix(in srgb,var(--on) 45%,var(--acc))}.stage.rest .floor{stroke:color-mix(in srgb,var(--on) 30%,var(--acc))}
 .fig{flex:1 1 auto;width:100%;min-height:170px;max-height:44vh;display:grid;place-items:center}
 .fig svg{width:100%;height:100%;max-width:380px;max-height:44vh}
@@ -203,125 +203,289 @@ svg line,svg polyline{stroke-linecap:round;stroke-linejoin:round;fill:none}
 
 <script>
 const FIG=(()=>{
-const T=50,NK=14,HR=10,TH=38,SH=38,UA=28,FA=26,FT=12,FL=186;
-const r=d=>d*Math.PI/180,dir=a=>[Math.sin(r(a)),Math.cos(r(a))];
-const add=(p,a,L)=>{const[d0,d1]=dir(a);return[p[0]+d0*L,p[1]+d1*L]};
-const D={t:0,n:0,a1:[0,0],a2:[0,0],l1:[0,0],l2:[0,0],f1:0,f2:0,j:0};
-function fk(q,o){
-  q={...D,...q};const v=o.v==='f',hip=[0,0];
-  const td=[Math.sin(r(q.t)),-Math.cos(r(q.t))],neck=[td[0]*T,td[1]*T];
-  const hd=[Math.sin(r(q.t+q.n)),-Math.cos(r(q.t+q.n))],head=[neck[0]+hd[0]*NK,neck[1]+hd[1]*NK];
-  const px=[-td[1],td[0]],off=(p,s,w)=>v?[p[0]+px[0]*s*w,p[1]+px[1]*s*w]:p;
-  const s1=off(neck,-1,13),s2=off(neck,1,13),h1=off(hip,-1,7),h2=off(hip,1,7);
-  const e1=add(s1,q.a1[0],UA),w1=add(e1,q.a1[1],FA),e2=add(s2,q.a2[0],UA),w2=add(e2,q.a2[1],FA);
-  const k1=add(h1,q.l1[0],TH),an1=add(k1,q.l1[1],SH),k2=add(h2,q.l2[0],TH),an2=add(k2,q.l2[1],SH);
-  const t1=v?null:add(an1,90+q.f1,FT),t2=v?null:add(an2,90+q.f2,FT);
-  return {hip,neck,head,s1,s2,h1,h2,e1,w1,e2,w2,k1,an1,k2,an2,t1,t2,j:q.j,rp:q.rp};
+const TS=48,HD=14,HR=10,TH=40,SH=40,UA=29,FA=27,FL=186;
+const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],len=v=>Math.hypot(v[0],v[1]);
+const rad=d=>d*Math.PI/180,U=t=>[Math.sin(rad(t)),-Math.cos(rad(t))];
+const lerp=(a,b,u)=>a+(b-a)*u,lp=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
+function ik(r,e,L1,L2,s){
+  let v=sub(e,r),d=len(v)||1e-6;
+  if(d>=L1+L2-.01){return add(r,v,L1/d)}
+  if(d<Math.abs(L1-L2)+.01)d=Math.abs(L1-L2)+.01;
+  const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a)),u=[v[0]/len(v),v[1]/len(v)],p=[u[1]*s,-u[0]*s];
+  return add(add(r,u,a),p,h);
 }
-function place(P,o){
-  const pts=[P.hip,P.neck,P.e1,P.w1,P.e2,P.w2,P.k1,P.an1,P.k2,P.an2,P.t1,P.t2,[P.head[0],P.head[1]+HR]].filter(Boolean);
-  let dx,dy;
-  if(o.an==='w'){dx=(o.ax??112)-P.w1[0];dy=(o.ay??26)-P.w1[1]}
-  else{dy=FL-Math.max(...pts.map(p=>p[1]))-P.j;dx=o.an==='h'?(o.ax??100):(o.ax??100)-P.an1[0]}
-  for(const k in P)if(Array.isArray(P[k]))P[k]=[P[k][0]+dx,P[k][1]+dy];
-  return P;
+function base(q,o){
+  const f=o.v==='f',t=q.t??0,hip=q.hip,u=U(t),neck=add(hip,u,TS),fw=[Math.cos(rad(t)),Math.sin(rad(t))];
+  const hd=q.hd!=null?q.hd:t+(q.n??0),head=add(add(neck,U(hd),HD),[-(q.hb??0),0]);
+  const pw=[Math.cos(rad(q.pt??t*.2)),Math.sin(rad(q.pt??t*.2))],sh=add(neck,u,-3),s1=f?add(sh,fw,-13):sh,s2=f?add(sh,fw,13):sh,h1=f?add(hip,pw,-8):hip,h2=f?add(hip,pw,8):hip;
+  return {f,t,hip,neck,head,s1,s2,h1,h2,c:q.c??0};
 }
-const lerp=(a,b,u)=>Array.isArray(a)?a.map((x,i)=>lerp(x,b[i],u)):typeof a==='number'?a+(b-a)*u:u<.5?a:b;
-function mix(A,B,u){const a={...D,...A},b={...D,...B},o={};for(const k in a)o[k]=lerp(a[k],b[k]??a[k],u);return o}
-const L=(a,b,c='ink',w=8)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${c}" stroke-width="${w}"/>`;
-const PL=(ps,c,w=8)=>`<polyline points="${ps.filter(Boolean).map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" class="${c}" stroke-width="${w}"/>`;
-function bell(p,s=1){const[x,y]=p;return `<g transform="translate(${x.toFixed(1)} ${(y-2).toFixed(1)}) scale(${s})"><path d="M-5 4 C-6 -4 6 -4 5 4" class="kbh"/><circle cy="12" r="9" class="kb"/></g>`}
+function solve(q,o){
+  const B=base(q,o),f=B.f,J={...B};
+  const ad=[f?-1:-1,f?1:-1],ld=[f?-1:1,f?1:1];
+  J.w1=q.a1;J.w2=q.a2;J.a1=q.f1;J.a2=q.f2;
+  J.e1=q.e1||ik(B.s1,q.a1,UA,FA,q.ad1??ad[0]);J.e2=q.e2||ik(B.s2,q.a2,UA,FA,q.ad2??ad[1]);
+  J.k1=q.k1||ik(B.h1,q.f1,TH,SH,q.ld1??ld[0]);J.k2=q.k2||ik(B.h2,q.f2,TH,SH,q.ld2??ld[1]);
+  const toe=(an,fa,to)=>to||add(an,[Math.cos(rad(fa??0)),Math.sin(rad(fa??0))],12);
+  if(!f){J.t1=toe(q.f1,q.fa1,q.to1);J.t2=toe(q.f2,q.fa2,q.to2)}
+  return J;
+}
+const KEYS=['hip','a1','a2','f1','f2','e1','e2','k1','k2','to1','to2'];
+const NUM=['t','n','hd','hb','c','fa1','fa2','j','ad1','ad2','ld1','ld2','rp','ro','wx','kbl'];
+function mix(A,B,u,o){
+  const q={};
+  for(const k of NUM){if(A[k]==null&&B[k]==null)continue;let a=A[k]??B[k]??0,b=B[k]??A[k]??0;if(k==='rp'&&b<a)b+=360;q[k]=lerp(a,b,u)}
+  for(const k of ['hip','a1','a2','f1','f2','to1','to2'])if(A[k]||B[k])q[k]=lp(A[k]||B[k],B[k]||A[k],u);
+  for(const k of ['e1','e2','k1','k2'])if(A[k]||B[k]){const ja=A[k]||solve(A,o)[k],jb=B[k]||solve(B,o)[k];q[k]=lp(ja,jb,u)}
+  q.beh=u<.5?A.beh:B.beh;q.kbh=u<.5?A.kbh:B.kbh;q.r=A.r?lp(A.r,B.r||A.r,u):null;
+  return q;
+}
+const P=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+const PL=(ps,c,w=9)=>`<polyline points="${ps.filter(Boolean).map(P).join(' ')}" class="${c}" stroke-width="${w}"/>`;
+const LN=(a,b,c,w)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${c}" stroke-width="${w}"/>`;
+function bell(J,o,q){
+  const kb=q.kbh||o.kb;let h=kb==='h1'?J.w1:kb==='h2'?J.w2:lp(J.w1,J.w2,.5);if(q.kbl)h=add(h,[0,-q.kbl]);
+  let d=[0,1];
+  if(o.kbd==='arm'){const e=kb==='h2'?J.e2:J.e1,v=sub(h,e),l=len(v);d=[v[0]/l,v[1]/l]}
+  if(o.kbd==='up')d=[0,-1];
+  const c=add(h,d,10);
+  return `<path d="M${P(add(h,[-5,0]))} Q${P(add(h,d,-6))} ${P(add(h,[5,0]))}" class="kbh"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="9" class="kb"/>`;
+}
+function torso(J,w){
+  if(!J.c)return LN(J.hip,J.neck,'ink',w);
+  const m=lp(J.hip,J.neck,.5),u=U(J.t),bk=[-Math.cos(rad(J.t)),-Math.sin(rad(J.t))],cp=add(m,bk,J.c*2);
+  return `<path d="M${P(J.hip)} Q${P(cp)} ${P(J.neck)}" class="ink" fill="none" stroke-width="${w}"/>`;
+}
 function svg(q,o){
-  const P=place(fk(q,o),o),c2=o.v==='f'?'ink':'far';let s='';
-  if(o.p==='wall')s+=`<rect x="${(o.wx??20)}" y="20" width="10" height="${FL-20}" class="prop"/>`;
-  if(o.p==='bar')s+=L([P.w1[0]-50,P.w1[1]],[P.w1[0]+40,P.w1[1]],'propl',6);
-  s+=`<line x1="6" y1="${FL+4}" x2="194" y2="${FL+4}" class="floor"/>`;
-  if(o.p==='rope'){const a=P.w1,b=P.w2,low=P.rp===2;const y=low?Math.min(P.head[1]-28,a[1]-60):FL+2,x0=(a[0]+b[0])/2;s+=`<path d="M${a[0]} ${a[1]} Q${x0-34} ${y} ${x0+18} ${y} Q${x0+40} ${y} ${b[0]} ${b[1]}" class="rope"/>`}
-  s+=PL([P.s2,P.e2,P.w2],c2)+PL([P.h2,P.k2,P.an2,P.t2],c2);
-  if(o.kb==='w2')s+=bell(P.w2);
-  s+=L(P.hip,P.neck,'ink',11);
-  if(o.v==='f')s+=L(P.s1,P.s2,'ink',8)+L(P.h1,P.h2,'ink',8);
-  s+=`<circle cx="${P.head[0].toFixed(1)}" cy="${P.head[1].toFixed(1)}" r="${HR}" class="hd"/>`;
-  s+=PL([P.h1,P.k1,P.an1,P.t1],'ink')+PL([P.s1,P.e1,P.w1],'ink');
-  if(o.p==='band')s+=L(P.w1,P.w2,'band',4);
-  if(o.kb==='w1')s+=bell(P.w1);
-  if(o.kb==='both'||o.kb==='chest'){const m=[(P.w1[0]+P.w2[0])/2,(P.w1[1]+P.w2[1])/2];s+=bell(o.kb==='chest'?[m[0]+4,m[1]-6]:m)}
+  const J=solve(q,o),f=J.f,c2=f?'ink':'far',jy=-(q.j??0);let s='',fr='',bk='';
+  const pt=(a,b,k)=>lp(a,b,k);
+  if(o.wall!=null)s+=`<rect x="${o.wall}" y="-14" width="10" height="${FL+14}" class="prop"/>`;
+  if(o.bar!=null)s+=LN([o.barx0??60,o.bar],[o.barx1??150,o.bar],'propl',6);
+  s+=`<line x1="-6" y1="${FL+1}" x2="206" y2="${FL+1}" class="floor"/>`;
+  if(o.roll)s+=`<circle cx="${(q.ro??o.roll[0]).toFixed(1)}" cy="${o.roll[1]}" r="9" class="roll"/>`;
+  let g='';
+  if(o.rope){const th=rad(q.rp??0),md=J.hip[1]-30,ct=Math.cos(th),yp=ct>0?md+(FL+3+(q.j??0)-md)*ct:md+(md+2)*ct,m=lp(J.w1,J.w2,.5);
+    g+=`<path d="M${P(J.w1)} Q${P([m[0],2*yp-m[1]])} ${P(J.w2)}" class="rope"/>`}
+  const arm1=PL([J.s1,J.e1,J.w1],'ink'),arm2=PL([J.s2,J.e2,J.w2],c2);
+  const leg1=PL([J.h1,J.k1,J.a1,J.t1],'ink'),leg2=PL([J.h2,J.k2,J.a2,J.t2],c2);
+  if(f){bk+=leg1+leg2}else{bk+=arm2+leg2}
+  if(q.beh||o.beh){bk+=arm1+(f?arm2:'')}
+  if(o.kb&&(q.beh||o.kbb))bk+=bell(J,o,q);
+  g+=bk+torso(J,12);
+  if(f)g+=LN(J.s1,J.s2,'ink',9)+LN(J.h1,J.h2,'ink',9);
+  g+=`<circle cx="${J.head[0].toFixed(1)}" cy="${J.head[1].toFixed(1)}" r="${HR}" class="hd"/>`;
+  if(!f)g+=leg1;
+  if(!(q.beh||o.beh))g+=arm1+(f?arm2:'');
+  if(o.loop){const a=pt(J.k1,J.h1,.25),b=pt(J.k2,J.h2,.25);g+=f?LN(a,b,'loop',5):LN(add(a,[-6,0]),add(a,[6,0]),'loop',6)}
+  if(o.band)for(const [x,y] of o.band){const m={h1:J.w1,h2:J.w2,f1:J.a1,f2:J.a2,t1:J.t1,t2:J.t2,s1:J.s1,s2:J.s2,bk:add(J.neck,[-Math.cos(rad(J.t))*6,-Math.sin(rad(J.t))*6])};if(m[x]&&m[y])g+=LN(m[x],m[y],'band',3.5)}
+  if(o.kb&&!(q.beh||o.kbb))g+=bell(J,o,q);
+  if(o.wheel){const m=lp(J.w1,J.w2,.5);g+=`<circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="9" class="roll"/><circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="3" class="hd"/>`}
+  if(o.wt)for(const [w,e] of f?[[J.w1,J.e1],[J.w2,J.e2]]:[[J.w1,J.e1]]){const p=lp(w,e,.18);g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" class="wt"/>`}
+  const z=o.zoom;
+  s+=`<g transform="${z?`translate(100 100) scale(${z[0]}) translate(${-z[1]} ${-z[2]})`:''} translate(0 ${jy})">${g}</g>`;
   return s;
 }
 const ease=u=>u<.5?2*u*u:1-(-2*u+2)**2/2;
 function frame(o,time){
-  const k=o.k;if(k.length===1)return svg(k[0],o);
+  const k=o.k;if(k.length===1&&!o.wob)return svg(k[0],o);
+  if(k.length===1)return svg(k[0],o);
   const seg=o.sp??1300,hold=o.ho??350,n=k.length,per=seg+hold,cyc=n*per,tm=time%cyc,i=Math.floor(tm/per),u=Math.max(0,(tm-i*per-hold)/seg);
-  return svg(mix(k[i],k[(i+1)%n],ease(u)),o);
+  return svg(mix(k[i],k[(i+1)%n],o.lin?u:ease(u),o),o);
 }
-return {svg,frame};
+return {svg,frame,solve};
 })();
 const POSE=(()=>{
-const HIP=[-30,31],CH=[20,160],STAND={},HANDS={a1:HIP,a2:HIP};
-const walk=t=>({an:'h',k:[{t,a1:[25,60],a2:[-25,-5],l1:[25,0],l2:[-20,-30],f2:20},{t,a2:[25,60],a1:[-25,-5],l2:[25,0],l1:[-20,-30],f1:20}]});
-const jog={an:'h',sp:450,ho:60,k:[{t:10,a1:[35,115],a2:[-40,40],l1:[55,-30],l2:[-25,-95],f2:30},{t:10,a2:[35,115],a1:[-40,40],l2:[55,-30],l1:[-25,-95],f1:30}]};
-const hop=(ex={},sp=320)=>({sp,ho:40,k:[{l1:[5,-10],l2:[5,-10],f1:20,f2:20,...ex},{j:12,l1:[0,-5],l2:[0,-5],f1:35,f2:35,...ex}]});
-const qd={t:108,a1:[0,0],a2:[0,0],l1:[0,-90],l2:[0,-90]};
-const squatTop={a1:CH,a2:CH},squatBot={t:28,a1:CH,a2:CH,l1:[88,-32],l2:[88,-32]};
-const swing={kb:'both',sp:700,ho:120,k:[{t:68,a1:[-25,-25],a2:[-25,-25],l1:[35,-22],l2:[35,-22]},{t:-4,a1:[92,92],a2:[92,92]}]};
-const dl={kb:'both',k:[{},{t:72,l1:[32,-18],l2:[32,-18]}]};
-const lie={t:-90};
-const bridgeA={...lie,a1:[90,90],a2:[90,90],l1:[135,0],l2:[135,0]},bridgeB={t:-112,a1:[70,70],a2:[70,70],l1:[103,0],l2:[103,0]};
-const split={k:[{l1:[25,0],l2:[-28,-18],f2:50},{l1:[88,0],l2:[-5,-92],f2:70}]};
-const halfK={l1:[90,0],l2:[0,-90],f2:70};
-const fv={v:'f'};
-const P={
-'Cat-cow':{ax:55,k:[{...qd,n:-40,t:104},{...qd,n:45,t:112}]},
-'Hip circles':{...fv,k:[{t:-10,a1:[25,-40],a2:[-25,40],l1:[4,4],l2:[-4,-4]},{t:10,a1:[25,-40],a2:[-25,40],l1:[4,4],l2:[-4,-4]}]},
-'90/90 hip switches':{...fv,k:[{a1:[-25,-25],a2:[25,25],l1:[115,15],l2:[150,25]},{a1:[-25,-25],a2:[25,25],l1:[-150,-25],l2:[-115,-15]}]},
-'Open book':{ax:150,k:[{t:-90,a1:[160,160],a2:[160,160],l1:[140,40],l2:[140,40]},{t:-90,a1:[-120,-120],a2:[160,160],l1:[140,40],l2:[140,40]}]},
-'Couch stretch':{p:'wall',wx:30,ax:118,k:[{l1:[85,0],l2:[-20,-175],t:-4,a1:[40,40],a2:[40,40]}]},
-'Knee-to-wall ankle rocks':{p:'wall',wx:162,ax:140,k:[{...halfK,l1:[80,-8],t:10,a1:[80,80],a2:[80,80]},{...halfK,l1:[98,18],t:16,a1:[90,90],a2:[90,90]}]},
-'Deep squat hold':{k:[{t:30,a1:[65,65],a2:[65,65],l1:[96,-40],l2:[96,-40]}]},
-'Glute bridge':{ax:150,k:[bridgeA,bridgeB]},
-'Single-leg glute bridge':{ax:150,k:[{...bridgeA,l2:[150,150]},{...bridgeB,l2:[112,112]}]},
-'Band pull-aparts':{...fv,p:'band',k:[{a1:[95,-85],a2:[-95,85]},{a1:[90,90],a2:[-90,-90]}]},
-'Kettlebell halo':{...fv,kb:'both',k:[{a1:[160,-55],a2:[-160,55]},{a1:[140,-20],a2:[-175,70]},{a1:[170,-140],a2:[-170,140]},{a1:[175,-70],a2:[-140,20]}]},
-'Shoulder circles':{...fv,k:[{a1:[60,60],a2:[-60,-60]},{a1:[100,100],a2:[-100,-100]},{a1:[130,130],a2:[-130,-130]},{a1:[100,100],a2:[-100,-100]}]},
-'Hip hinge':{k:[{},{t:65,a1:[5,5],a2:[5,5],l1:[12,-6],l2:[12,-6]}]},
-'Goblet squat hold':{kb:'chest',k:[squatBot]},
-'Goblet squat':{kb:'chest',k:[squatTop,squatBot]},
-'Around the world':{...fv,kb:'both',k:[{a1:[-12,-30],a2:[12,30]},{a1:[25,10],a2:[50,80]},{a1:[-50,-80],a2:[-25,-10]}]},
-'Kettlebell deadlift':dl,
-'Kettlebell Romanian deadlift':{kb:'both',k:[{},{t:78,l1:[14,-4],l2:[14,-4]}]},
-'Half-kneeling chop':{kb:'both',ax:120,k:[{...halfK,a1:[150,150],a2:[150,150]},{...halfK,t:8,a1:[45,45],a2:[45,45]}]},
-'Figure 8':{...fv,kb:'both',k:[{t:0,l1:[35,0],l2:[-35,0],a1:[-10,-20],a2:[10,20]},{t:-15,l1:[35,0],l2:[-35,0],a1:[30,30],a2:[50,70]},{t:15,l1:[35,0],l2:[-35,0],a1:[-50,-70],a2:[-30,-30]}]},
-'One-arm row':{kb:'w1',k:[{t:72,l1:[38,-10],l2:[-18,-18],a1:[0,0],a2:[35,35]},{t:72,l1:[38,-10],l2:[-18,-18],a1:[-150,5],a2:[35,35]}]},
-'Dead bug':{ax:165,k:[{...lie,a1:[180,180],a2:[180,180],l1:[180,90],l2:[180,90]},{...lie,a1:[-110,-110],a2:[180,180],l1:[110,100],l2:[180,90]}]},
-'Suitcase carry':{...walk(0),kb:'w1'},
-'Jump rope':{p:'rope',...hop({a1:[15,60],a2:[15,60]},380),k:[{a1:[15,60],a2:[15,60],l1:[5,-10],l2:[5,-10],f1:20,f2:20,rp:2},{j:12,a1:[15,60],a2:[15,60],l1:[0,-5],l2:[0,-5],f1:35,f2:35,rp:1}]},
-'Kettlebell swing':swing,
-'Swing intervals':swing,
-'Pull-ups':{p:'bar',an:'w',ax:112,ay:26,k:[{a1:[178,178],a2:[178,178],l1:[8,-25],l2:[8,-25]},{t:-6,a1:[55,175],a2:[55,175],l1:[10,-25],l2:[10,-25]}]},
-'Reverse lunge + twist':{kb:'chest',k:[{a1:CH,a2:CH,l1:[25,0],l2:[-28,-18],f2:50},{a1:[45,170],a2:[45,170],l1:[88,0],l2:[-5,-92],f2:70}]},
-'Split squat':split,
-'One-arm overhead press':{...fv,kb:'w1',k:[{a1:[30,175],a2:[-30,40],l1:[6,6],l2:[-6,-6]},{a1:[178,178],a2:[-30,40],l1:[6,6],l2:[-6,-6]}]},
-'Windmill':{...fv,kb:'w1',ax:118,k:[{a1:[178,178],a2:[-8,-8],l1:[18,18],l2:[-18,-18]},{t:-58,a1:[178,178],a2:[-5,-5],l1:[18,18],l2:[-18,-18]}]},
-'Wall sit':{p:'wall',wx:52,ax:116,k:[{l1:[90,0],l2:[90,0],a1:[0,0],a2:[0,0]}]},
-'Tibialis raises':{p:'wall',wx:58,ax:110,k:[{t:-12,l1:[16,16],l2:[16,16]},{t:-12,l1:[16,16],l2:[16,16],f1:-35,f2:-35}]},
-'Push-ups':{ax:40,k:[{t:66,l1:[-66,-66],l2:[-66,-66],f1:-90,f2:-90},{t:82,l1:[-82,-82],l2:[-82,-82],a1:[-110,10],a2:[-110,10],f1:-90,f2:-90}]},
-'Calf raises (slow)':{k:[{},{f1:55,f2:55}]},
-'Side plank':{...fv,ax:40,k:[{t:77,l1:[-77,-77],l2:[-77,-77],a1:[180,180],a2:[0,90]},{t:72,l1:[-72,-72],l2:[-72,-72],a1:[180,180],a2:[0,90]}]},
-'Brisk walk':walk(4),'Brisk walk with hills':walk(14),'Easy walk':walk(0),'Walk':walk(2),
-'Jog':jog,'Continuous easy jog':jog,
-'Ankle bounces':hop(),'Pogo hops':hop({a1:[10,10],a2:[10,10]},280),
-'Jump':{p:'rope',sp:380,ho:40,k:[{a1:[15,60],a2:[15,60],l1:[5,-10],l2:[5,-10],f1:20,f2:20,rp:2},{j:12,a1:[15,60],a2:[15,60],l1:[0,-5],l2:[0,-5],f1:35,f2:35,rp:1}]},
-'Rest':{k:[HANDS]},
-'Half-kneeling hip flexor stretch':{ax:118,k:[{t:-2,a1:[172,172],a2:[172,172],l1:[82,-5],l2:[-5,-90],f2:70},{t:-6,a1:[178,178],a2:[178,178],l1:[66,-18],l2:[-22,-92],f2:70}]},
-'Figure-4 stretch':{ax:150,k:[{t:-90,a1:[125,125],a2:[125,125],l1:[135,0],l2:[100,-152]},{t:-90,a1:[140,140],a2:[140,140],l1:[150,10],l2:[112,-150]}]},
-'Hamstring floss':{ax:150,an:'h',k:[{t:-90,a1:[165,165],a2:[165,165],l2:[135,0],l1:[180,100]},{t:-90,a1:[165,165],a2:[165,165],l2:[135,0],l1:[180,180]}]},
-'Doorway chest stretch':{p:'wall',wx:56,ax:108,k:[{t:4,a1:[-92,180],a2:[0,10],l1:[14,0],l2:[-10,-10]},{t:12,a1:[-100,175],a2:[0,10],l1:[20,0],l2:[-10,-10]}]},
-'Chin tucks':{k:[{n:18},{n:-26}]},
-'Calf stretch at wall':{p:'wall',wx:160,ax:96,k:[{t:18,a1:[82,82],a2:[82,82],l1:[10,5],l2:[-22,-22]},{t:24,a1:[86,86],a2:[86,86],l1:[18,12],l2:[-24,-24]}]},
-'Snap-downs':{sp:450,ho:500,k:[{a1:[178,178],a2:[178,178],f1:40,f2:40},{t:38,a1:[-25,-25],a2:[-25,-25],l1:[55,-22],l2:[55,-22]}]},
-'Low skips':{an:'h',sp:450,ho:80,k:[{a1:[-35,-10],a2:[45,110],l1:[85,0],l2:[0,0],f2:40},{j:8,a2:[-35,-10],a1:[45,110],l2:[85,0],l1:[0,0],f1:40}]}
-};
-return P;
+const F=181,R=d=>d*Math.PI/180,U=t=>[Math.sin(R(t)),-Math.cos(R(t))],FW=t=>[Math.cos(R(t)),Math.sin(R(t))];
+const A=(p,v,k=1)=>[p[0]+v[0]*k,p[1]+v[1]*k];
+const al=(hip,t,d,off=0)=>A(A(hip,U(t),d),FW(t),off);
+const sh=(hip,t)=>al(hip,t,45);
+const pol=(c,ang,r)=>[c[0]+Math.sin(R(ang))*r,c[1]+Math.cos(R(ang))*r];
+const st=(x=100,o={})=>({hip:[x,102],t:0,a1:[x+4,112],a2:[x-2,112],f1:[x+3,F],f2:[x-3,F],...o});
+const sf=(o={})=>({hip:[100,102],t:0,a1:[85,113],a2:[115,113],f1:[91,F],f2:[109,F],...o});
+const onHips=q=>({...q,a1:al(q.hip,q.t,4,-9),a2:al(q.hip,q.t,4,-9)});
+const onHipsF=q=>({...q,a1:al(q.hip,q.t,3,-13),a2:al(q.hip,q.t,3,13),ad1:-1,ad2:1});
+const plank=(an,a,o={})=>{const d=[Math.cos(R(a)),-Math.sin(R(a))],hip=A(an,d,80);return {hip,t:90-a,f1:an,f2:A(an,[-2,0]),...o}};
+const goblet=q=>({...q,a1:al(q.hip,q.t,34,13),a2:al(q.hip,q.t,34,11)});
+const cyc=(n,fn)=>[...Array(n)].map((_,i)=>fn(i/n*360));
+// walk / jog cycles (in place)
+const walk=(lean=3,o={})=>{const h=y=>[100,y];return {sp:300,ho:0,lin:1,...o,k:[
+  {hip:h(103),t:lean,f1:[120,F],f2:[80,F-3],fa2:25,a1:[88,112],a2:[116,108]},
+  {hip:h(100),t:lean,f1:[101,F],f2:[104,F-14],fa2:10,a1:[100,113],a2:[102,113]},
+  {hip:h(103),t:lean,f2:[120,F],f1:[80,F-3],fa1:25,a2:[88,112],a1:[116,108]},
+  {hip:h(100),t:lean,f2:[101,F],f1:[104,F-14],fa1:10,a2:[100,113],a1:[102,113]}]}};
+const jog={sp:230,ho:0,lin:1,k:[
+  {hip:[100,106],t:9,f1:[118,F],f2:[70,F-22],fa2:40,a1:[86,98],a2:[124,86],e1:[90,78],e2:[120,98]},
+  {hip:[100,99],t:9,j:5,f1:[96,F-6],f2:[112,F-38],fa1:30,fa2:20,a1:[104,104],a2:[108,100]},
+  {hip:[100,106],t:9,f2:[118,F],f1:[70,F-22],fa1:40,a2:[86,98],a1:[124,86],e2:[90,78],e1:[120,98]},
+  {hip:[100,99],t:9,j:5,f2:[96,F-6],f1:[112,F-38],fa2:30,fa1:20,a2:[104,104],a1:[108,100]}]};
+const hop=(o={})=>({sp:260,ho:60,...o,k:[
+  {hip:[100,106],t:4,f1:[103,F],f2:[98,F],a1:[112,104],a2:[108,104]},
+  {hip:[100,101],t:2,j:12,f1:[103,F],f2:[98,F],fa1:55,fa2:55,a1:[112,104],a2:[108,104]}]});
+const rope=o=>({v:'f',rope:1,lin:1,sp:220,ho:0,...o,k:[0,90,180,270].map(rp=>{const up=rp===0?11:rp===90||rp===270?5:0;return {hip:[100,104],t:0,rp,j:up,f1:[95,F],f2:[105,F],a1:[72,110],a2:[128,110],e1:[80,88],e2:[120,88]}})});
+const sup=(hip,o={})=>({hip,t:-90,hd:-90,...o});
+const S={};
+const stA=q=>{const s=sh(q.hip,q.t);return {...q,e1:q.e1||[(s[0]+q.a1[0])/2+1,(s[1]+q.a1[1])/2],e2:q.e2||[(s[0]+q.a2[0])/2+1,(s[1]+q.a2[1])/2]}};
+// ---------- mobility ----------
+S['Cat-cow']={sp:1500,ho:500,k:[stA(
+  {hip:[66,138],t:78,c:9,n:60,a1:[114,F],a2:[110,F],f1:[28,178],f2:[24,178],fa1:180,fa2:180}),
+  stA({hip:[66,140],t:76,c:-8,n:-40,a1:[114,F],a2:[110,F],f1:[28,178],f2:[24,178],fa1:180,fa2:180})]};
+S['Hip circles']={v:'f',sp:700,ho:0,k:[-9,0,9,0].map((x,i)=>onHipsF({hip:[100+x,102+(i%2?-2:1)],t:-x*.6,f1:[90,F],f2:[110,F]}))};
+{const h={hip:[100,168],t:0,a1:[74,181],a2:[126,181],ad1:1,ad2:-1},mid={...h,k1:[84,132],f1:[78,F],k2:[116,132],f2:[122,F]};
+S['90/90 hip switches']={v:'f',sp:900,ho:450,k:[{...h,k1:[60,177],f1:[52,170],k2:[140,177],f2:[116,181]},mid,{...h,k2:[140,177],f2:[148,170],k1:[60,177],f1:[84,181]},mid]};}
+S['Thoracic rotation']={sp:1300,ho:450,k:[0,1].map(i=>{const hip=[66,139],t=78,s=sh(hip,t),hd=al(hip,t,58,-2);const s2=sh(hip,t);return {hip,t,n:i?-60:40,a2:[112,F],e2:[(s2[0]+112)/2+1,(s2[1]+F)/2],a1:A(hd,[-3,i?-4:6]),e1:i?A(s,[-6,-27]):A(s,[2,26]),f1:[28,178],f2:[24,178],fa1:180,fa2:180}})};
+S['Couch stretch']={wall:26,sp:1600,ho:600,k:[0,1].map(i=>{const hip=[66+i*5,141+i],t=-2-i*5;return {hip,t,f1:[42,140],to1:[44,127],f2:[126,F],ld1:1,a1:[108,132],a2:[104,134]}})};
+S['Knee-to-wall ankle rocks']={wall:166,sp:1200,ho:350,k:[0,1].map(i=>{const hip=[92+i*10,142-i*3],t=6+i*6;return {hip,t,f2:[54,178],fa2:180,f1:[140,F],a1:[164,108],a2:[164,112]}})};
+S['Deep squat hold']={sp:1800,ho:600,k:[0,1].map(i=>{const hip=[82+i*3,160-i*2],t=26;return {hip,t,f1:[104,F],f2:[100,F],a1:al(hip,t,30,24),a2:al(hip,t,30,22)}})};
+const bridge=(up,o={})=>{const hip=up?[110,150]:[110,174],nk=[64,177],v=[nk[0]-hip[0],nk[1]-hip[1]],t=Math.atan2(v[0],-v[1])*180/Math.PI;return {hip,t,hd:-90,a1:[118,182],a2:[114,182],ad1:1,ad2:1,f1:[142,F],f2:[138,F],...o}};
+S['Glute bridge']={sp:1100,ho:500,k:[bridge(0),bridge(1)]};
+S['Single-leg glute bridge']={sp:1100,ho:500,k:[bridge(0,{f1:[186,150],fa1:-60}),bridge(1,{f1:[186,128],fa1:-40})]};
+S['Band pull-aparts']={v:'f',band:[['h1','h2']],sp:900,ho:400,k:[
+  {...sf(),a1:[93,62],a2:[107,62],e1:[86,70],e2:[114,70]},
+  {...sf(),a1:[34,60],a2:[166,60]}]};
+const halo=a=>{const c=[100,42];const p=pol(c,a,22);return {...sf(),a1:A(p,[-4,0]),a2:A(p,[4,0]),e1:[86-Math.cos(R(a))*4,a>90&&a<270?44:70],e2:[114+Math.cos(R(a))*4,a>90&&a<270?44:70],beh:a>120&&a<240}};
+S['Kettlebell halo']={v:'f',kb:'both',sp:520,ho:0,lin:1,k:[0,90,180,270].map(a=>{const q=halo(a);if(a===0){q.a1=[96,62];q.a2=[104,62];q.e1=[84,76];q.e2=[116,76]}if(a===90){q.a1=[118,40];q.a2=[124,40];q.e1=[92,62];q.e2=[124,64]}if(a===180){q.a1=[96,22];q.a2=[104,22];q.e1=[80,40];q.e2=[120,40]}if(a===270){q.a1=[76,40];q.a2=[82,40];q.e1=[76,64];q.e2=[108,62]}return q})};
+S['Shoulder circles']={sp:300,ho:0,lin:1,k:cyc(8,a=>{const q=st(),s=sh(q.hip,0),p=pol(s,a,55),p2=pol(s,a+180,55);return {...q,a1:p,a2:p,ad1:a>180?1:-1,ad2:a>180?1:-1}})};
+S['Hip hinge']={sp:1200,ho:400,k:[st(100,{a1:[104,114],a2:[100,114]}),{...st(),hip:[84,104],t:68,a1:[124,140],a2:[120,140]}]};
+// ---------- kettlebell ----------
+S['Goblet squat']={kb:'both',sp:1200,ho:350,k:[goblet(st(100,{t:4})),goblet({...st(),hip:[84,150],t:30})]};
+S['Goblet squat hold']={kb:'both',sp:1600,ho:500,k:[goblet({...st(),hip:[84,152],t:30}),goblet({...st(),hip:[87,150],t:26})]};
+S['Prying goblet squat']={kb:'both',sp:1100,ho:300,k:[goblet({...st(),hip:[84,152],t:30}),goblet({...st(),hip:[90,150],t:22,a1:al([90,150],22,34,20),a2:al([90,150],22,34,18)})]};
+const atw=[{a1:[100,114],a2:[100,114]},{a1:[124,102],a2:[128,100]},{a1:[100,100],a2:[100,100],beh:1},{a1:[72,100],a2:[76,102]}];
+S['Around the world']={v:'f',kb:'both',sp:420,ho:0,lin:1,k:atw.map(x=>({...sf(),...x}))};
+const f8=[{a1:[98,150],a2:[102,150],beh:1},{a1:[128,128],a2:[132,126]},{a1:[98,150],a2:[102,150]},{a1:[68,126],a2:[72,128]}];
+S['Figure 8']={v:'f',kb:'both',sp:480,ho:0,lin:1,k:f8.map(x=>({hip:[100,124],t:0,f1:[76,F],f2:[124,F],...x}))};
+S['Figure 8 to hold']={v:'f',kb:'both',sp:480,ho:120,k:[...f8.slice(0,2),{hip:[100,108],t:0,f1:[80,F],f2:[120,F],a1:[96,76],a2:[104,76],e1:[86,88],e2:[114,88]},...f8.slice(2)].map(x=>({hip:[100,124],t:0,f1:[76,F],f2:[124,F],...x}))};
+const dlT={...st(),a1:[106,112],a2:[102,112]},dlB={...st(),hip:[80,130],t:62,a1:[112,163],a2:[108,163]};
+S['Kettlebell deadlift']={kb:'both',sp:1100,ho:350,k:[dlT,dlB]};
+S['Kettlebell Romanian deadlift']={kb:'both',sp:1300,ho:350,k:[dlT,{...st(),hip:[80,108],t:74,a1:[114,150],a2:[110,150]}]};
+const swingK=(h)=>[{...st(),hip:[84,116],t:60,a1:[90,152],a2:[88,152],...h},{...st(),hip:[92,108],t:32,a1:[128,128],a2:[126,128],...h},{...st(),hip:[100,102],t:-4,a1:[154,58],a2:[152,58],...h},{...st(),hip:[93,107],t:30,a1:[124,132],a2:[122,132],...h}];
+S['Kettlebell swing']={kb:'both',kbd:'arm',sp:330,ho:60,k:swingK({})};
+S['Two-hand swing']=S['Kettlebell swing'];S['Swing intervals']=S['Kettlebell swing'];
+const free=q=>({...q,a2:A(sh(q.hip,q.t),[q.t>20?6:-2,53])});
+S['One-arm swing']={kb:'h1',kbd:'arm',sp:330,ho:60,k:swingK({}).map((q,i)=>i===2?{...q,a2:[112,108]}:free(q))};
+{const b={hip:[100,112],t:0,f1:[84,F],f2:[116,F]},tp={hip:[100,102],t:0,f1:[86,F],f2:[114,F]};
+S['Hand-to-hand swing']={v:'f',kb:'h1',sp:380,ho:80,k:[
+  {...b,kbh:'h1',a1:[97,150],e1:[90,124],a2:[118,116]},
+  {...tp,kbh:'both',a1:[97,74],a2:[103,74],e1:[86,96],e2:[114,96]},
+  {...b,kbh:'h2',a2:[103,150],e2:[110,124],a1:[82,116]},
+  {...tp,kbh:'both',a1:[97,74],a2:[103,74],e1:[86,96],e2:[114,96]}]};}
+const rack=(hip,t=0)=>{const s=sh(hip,t);return {a1:A(s,[11,7]),e1:A(s,[2,26])}};
+S['Single-arm clean']={kb:'h1',sp:450,ho:300,k:[
+  free({...st(),hip:[84,116],t:60,a1:[92,150]}),
+  free({...st(),hip:[96,104],t:12,a1:[116,92],e1:[104,72]}),
+  free({...st(),...rack([100,102])})]};
+S['Clean and press']={kb:'h1',sp:500,ho:300,k:[
+  free({...st(),hip:[84,116],t:60,a1:[92,150]}),
+  {...st(),...rack([100,102])},
+  {...st(),a1:[103,2],a2:[100,112]},
+  {...st(),...rack([100,102])}]};
+S['One-arm snatch']={kb:'h1',kbd:'arm',sp:420,ho:250,k:[
+  free({...st(),hip:[84,116],t:60,a1:[90,152]}),
+  free({...st(),hip:[96,104],t:6,a1:[122,66],e1:[100,64]}),
+  {...st(),a1:[104,2],kbd:'up',a2:[100,112]}]};
+S['Kettlebell flip (outdoors)']={kb:'h1',kbd:'up',sp:380,ho:300,k:[
+  {...st(),...rack([100,102])},
+  {...st(),hip:[100,106],...rack([100,106])},
+  {...st(),a1:[114,40],e1:[104,72],kbl:22},
+  {...st(),...rack([100,102])}]};
+S['One-arm overhead press']={kb:'h1',sp:900,ho:400,k:[{...st(),...rack([100,102])},{...st(),a1:[103,2]}]};
+S['Kettlebell press']=S['One-arm overhead press'];
+const hk=(o={})=>({hip:[98,141],t:0,f2:[60,179],fa2:180,f1:[136,F],...o});
+S['Half-kneeling chop']={kb:'both',sp:1000,ho:350,k:[hk({t:-6,a1:[96,14],a2:[100,14],e1:[86,40],e2:[90,40]}),hk({t:12,a1:[136,128],a2:[132,128]})]};
+S['Half-kneeling halo']={v:'f',kb:'both',sp:520,ho:0,lin:1,k:S['Kettlebell halo'].k.map(q=>({...q,hip:[100,141],f1:[90,F],k1:[90,F],f2:[112,F],k2:[116,141]})).map(q=>{const d=39;return {...q,a1:A(q.a1,[0,d]),a2:A(q.a2,[0,d]),e1:A(q.e1,[0,d]),e2:A(q.e2,[0,d])}})};
+S['One-arm row']={kb:'h1',sp:1000,ho:350,k:[0,1].map(i=>{const hip=[82,118],t=66,s=sh(hip,t);return {hip,t,f1:[142,F],f2:[58,F],a2:[136,128],a1:i?A(s,[-14,30]):A(s,[2,55]),e1:i?A(s,[-24,8]):null}})};
+S['Dead bug']={sp:1100,ho:400,k:[
+  sup([118,175],{a1:[70,122],a2:[72,122],f1:[158,132],f2:[154,132],ld1:1,ld2:1}),
+  sup([118,175],{a1:[14,168],a2:[72,122],f1:[196,166],f2:[154,132],ld1:1,ld2:1})]};
+S['Suitcase carry']={...walk(0),kb:'h1',k:walk(0).k.map(q=>({...q,a1:[102,113]}))};
+S['Rack carry']={...walk(0),kb:'h1',k:walk(0).k.map(q=>({...q,...rack(q.hip,0)}))};
+S['Reverse lunge + twist']={kb:'both',sp:1000,ho:350,k:[
+  goblet({...st(),f1:[110,F],f2:[104,F]}),
+  {hip:[92,140],t:4,f1:[124,F],f2:[56,179],fa2:-10,to2:[66,183],a1:[136,104],a2:[132,104]}]};
+const sldl=i=>{const hip=i?[86,106]:[100,102],t=i?84:0;return {hip,t,f1:[103,F],f2:i?[8,100]:[100,F-1],fa2:i?90:0,ld2:i?-1:1,a1:i?[120,150]:[106,112],a2:i?[118,140]:[98,112]}};
+S['Single-leg deadlift']={kb:'h1',sp:1300,ho:400,k:[sldl(0),sldl(1)]};
+const sbp=[{a1:[100,114],a2:[100,114]},{a1:[124,100],a2:[128,100]},{a1:[100,100],a2:[100,100],beh:1},{a1:[72,100],a2:[76,100]}];
+S['Single-leg balance pass']={v:'f',kb:'both',sp:520,ho:0,lin:1,k:sbp.map(x=>({hip:[103,102],t:0,f1:[96,F],f2:[118,150],k2:[124,124],...x}))};
+const gu=[
+  sup([118,175],{a1:[70,122],a2:[30,178],f1:[148,F],f2:[194,178],ld1:1,ad2:1}),
+  {hip:[118,175],t:-62,hd:-80,a1:[78,90],a2:[62,180],e2:[66,180],f1:[148,F],f2:[194,178]},
+  {hip:[118,174],t:-38,hd:-20,a1:[96,66],a2:[58,181],f1:[148,F],f2:[194,178]},
+  {hip:[118,150],t:-40,hd:-20,a1:[90,42],a2:[58,181],f1:[148,F],f2:[186,F]},
+  {hip:[122,140],t:-8,hd:-4,a1:[118,26],a2:[86,181],f1:[148,F],f2:[100,179],k2:[124,F],fa2:180},
+  {hip:[122,141],t:0,a1:[122,30],a2:[118,110],f1:[156,F],f2:[100,179],k2:[124,F],fa2:180},
+  {...st(122),a1:[124,38],a2:[118,112]}];
+S['Turkish get-up']={kb:'h1',kbd:'up',sp:900,ho:450,k:[...gu,...gu.slice(1,-1).reverse()]};
+S['Half get-up']={kb:'h1',kbd:'up',sp:900,ho:450,k:[gu[0],gu[1],gu[2],gu[3],gu[2],gu[1]]};
+const wm=i=>{const hip=i?[112,108]:[102,102],t=i?-56:0,s=al(hip,t,45,8);return {hip,t,hd:i?-40:0,f1:[80,F],f2:[124,F],a2:[s[0]+2,s[1]-56],a1:i?[80,166]:[86,112]}};
+S['Windmill']={v:'f',kb:'h2',kbd:'up',sp:1400,ho:450,k:[wm(0),wm(1)]};
+// ---------- strength / bodyweight ----------
+const sq=(d,o={})=>({...st(),hip:d?[86,140]:[100,102],t:d?24:2,...o});
+S['Split squat']={sp:1000,ho:350,k:[0,1].map(i=>onHips({hip:[96,i?142:104],t:2,f1:[126,F],f2:[66,178],to2:[76,183],fa2:-10}))};
+S['Push-ups']={sp:1000,ho:350,k:[plank([36,176],26,{a1:[152,F],a2:[148,F],fa1:-60,fa2:-60,to1:[46,183],to2:[44,183]}),plank([36,176],8,{a1:[152,F],a2:[148,F],e1:[132,156],e2:[130,156],to1:[46,183],to2:[44,183]})]};
+S['Plank']={sp:1800,ho:600,k:[0,1].map(i=>plank([30,176],12+i,{a1:[148,F],a2:[144,F],e1:[128,F],e2:[124,F],ad1:1,to1:[40,183],to2:[38,183]}))};
+S['Side plank']={sp:1500,ho:500,k:[0,1].map(i=>{const q=plank([176,177],180-(13-i*4),{});const sp=sh(q.hip,q.t);return {...q,ld1:-1,ld2:-1,e1:[sp[0],F],a1:[sp[0]+14,F],a2:al(q.hip,q.t,6,-6),fa1:0,fa2:0,to1:[176,170],to2:[178,172]}})};
+S['Calf raises (slow)']={sp:1200,ho:500,k:[st(100,{to1:[116,183],to2:[110,183]}),{...st(100,{to1:[116,183],to2:[110,183]}),hip:[101,92],f1:[105,172],f2:[99,172]}]};
+S['Wall sit']={wall:42,k:[{hip:[64,141],t:-1,f1:[104,F],f2:[100,F],a1:[90,138],a2:[86,138]}]};
+S['Tibialis raises']={wall:48,sp:900,ho:400,k:[0,1].map(i=>({hip:[66,106],t:-7,f1:[106,F],f2:[102,F],fa1:i?-35:0,fa2:i?-35:0,a1:[64,112],a2:[60,112]}))};
+S['Pull-ups']={bar:6,sp:1100,ho:400,k:[
+  {hip:[98,113],t:0,a1:[104,6],a2:[100,6],f1:[82,168],f2:[80,168],ld1:1,ld2:1},
+  {hip:[98,67],t:-2,a1:[104,6],a2:[100,6],e1:[118,30],e2:[114,30],f1:[82,124],f2:[80,124],ld1:1,ld2:1}]};
+S['Single-leg glute bridge']=S['Single-leg glute bridge'];
+// ---------- loop bands ----------
+const sqF=d=>({hip:[100,d?140:103],t:0,f1:[82,F],f2:[118,F],a1:[96,d?96:62],a2:[104,d?96:62],e1:[84,d?104:72],e2:[116,d?104:72]});
+S['Banded squat']={v:'f',loop:1,sp:1100,ho:350,k:[sqF(0),sqF(1)]};
+S['Lateral band walk']={v:'f',loop:1,sp:450,ho:120,k:[
+  onHipsF({hip:[96,122],t:0,f1:[80,F],f2:[112,F]}),
+  onHipsF({hip:[100,120],t:0,f1:[80,F],f2:[124,F-8]}),
+  onHipsF({hip:[104,122],t:0,f1:[86,F],f2:[126,F]}),
+  onHipsF({hip:[102,120],t:0,f1:[92,F-8],f2:[126,F]})]};
+S['Banded glute bridge']={loop:1,sp:1100,ho:600,k:[bridge(0),bridge(1)]};
+S['Clamshell']={loop:1,v:'f',zoom:[1.3,112,160],sp:1100,ho:400,k:[0,1].map(i=>({hip:[118,172],t:-90,hd:-90,a1:[28,176],a2:[96,F],ad1:1,ad2:1,f1:[148,F],k1:[132,F],f2:[148,176],k2:i?[126,140]:[132,170]}))};
+// ---------- long bands ----------
+S['Band row']={band:[['h1','t1'],['h2','t2']],sp:1000,ho:350,k:[0,1].map(i=>{const hip=[74,172],t=i?-6:8,s=sh(hip,t);return {hip,t,f1:[154,178],f2:[150,178],fa1:-80,fa2:-80,a1:i?A(s,[18,26]):A(s,[54,12]),a2:i?A(s,[16,26]):A(s,[52,12]),e1:i?A(s,[-16,20]):null,e2:i?A(s,[-18,20]):null}})};
+S['Band chest press']={band:[['h1','bk']],sp:900,ho:350,k:[0,1].map(i=>{const q=st(96,{f1:[112,F],f2:[84,F]}),s=sh(q.hip,0);return {...q,a1:i?A(s,[55,2]):A(s,[16,6]),a2:i?A(s,[53,2]):A(s,[14,6]),e1:i?null:A(s,[-12,18]),e2:i?null:A(s,[-14,18])}})};
+S['Band overhead press']={v:'f',band:[['f1','h1'],['f2','h2']],sp:900,ho:350,k:[{...sf(),a1:[84,56],a2:[116,56],e1:[70,74],e2:[130,74]},{...sf(),a1:[92,0],a2:[108,0]}]};
+S['Band curl']={band:[['t1','h1']],sp:900,ho:350,k:[{...st(),a1:[106,112],e1:[99,85]},{...st(),a1:[112,62],e1:[99,85]}]};
+S['Band triceps extension']={band:[['f2','h1']],sp:900,ho:350,k:[0,1].map(i=>({...st(100,{f1:[112,F],f2:[86,F]}),a1:i?[104,0]:[86,36],a2:i?[102,0]:[84,36],e1:[106,28],e2:[104,28]}))};
+// ---------- wrist weights ----------
+S['Lateral raise']={v:'f',wt:1,sp:1000,ho:350,k:[{...sf()},{...sf(),a1:[34,62],a2:[166,62]}]};
+S['Front raise']={wt:1,sp:1000,ho:350,k:[st(),{...st(),a1:[156,58],a2:[154,58]}]};
+S['Arm circles']={v:'f',wt:1,sp:260,ho:0,lin:1,k:cyc(6,a=>{const l=pol([87,57],-90,40),r=pol([113,57],90,40);return {...sf(),a1:A(l,[Math.sin(R(a))*6,Math.cos(R(a))*6]),a2:A(r,[-Math.sin(R(a))*6,Math.cos(R(a))*6])}})};
+// ---------- ab roller / core ----------
+const ab=i=>{const knee=[78,F],hip=i?[106,160]:[90,140],t=i?78:52,s=sh(hip,t);return {hip,t,k1:knee,k2:knee,f1:[42,178],f2:[40,178],fa1:180,fa2:180,a1:i?[172,177]:[s[0]+4,177],a2:i?[170,177]:[s[0]+2,177],ad1:1,ad2:1}};
+S['Ab wheel rollout']={wheel:1,sp:1500,ho:400,k:[ab(0),ab(1)]};
+S['Hollow hold']={sp:1600,ho:500,k:[0,1].map(i=>({hip:[110,177],t:-102-i*2,hd:-84,a1:[18,156-i*2],a2:[20,158],f1:[188,160-i*2],f2:[186,162],ad1:1,ad2:1}))};
+S['Bird dog']={sp:1100,ho:500,k:[
+  {hip:[66,138],t:84,a1:[116,F],a2:[112,F],f1:[28,178],f2:[24,178],fa1:180,fa2:180},
+  {hip:[66,138],t:84,a1:[168,118],a2:[112,F],f1:[28,178],f2:[-12,132],fa2:170,ld2:1,k2:[30,136]}]};
+// ---------- foam roller ----------
+const rq=i=>plank([30,170],12,{a1:[160,F],a2:[156,F],e1:[146,F],e2:[142,F],ad1:1,to1:[40,178],to2:[38,178]});
+S['Foam roll quads']={roll:[96,177],sp:1300,ho:200,k:[0,1].map(i=>{const d=i?16:0,q=rq();const mv=p=>p&&[p[0]-d,p[1]];return {...q,hip:mv(q.hip),f1:mv(q.f1),f2:mv(q.f2),a1:mv(q.a1),a2:mv(q.a2),e1:mv(q.e1),e2:mv(q.e2),to1:mv(q.to1),to2:mv(q.to2),ro:96}})};
+S['Foam roll outer thigh']={roll:[104,177],sp:1300,ho:200,k:[0,1].map(i=>{const d=i?14:0;return {hip:[132-d,166],t:-74,hd:-80,e1:[86-d,F],a1:[100-d,F],a2:[110-d,170],ad2:1,f1:[194-d,172],f2:[168-d,F],ld2:-1}})};
+S['Foam roll calves']={roll:[140,177],sp:1300,ho:200,k:[0,1].map(i=>{const d=i?16:0;return {hip:[82-d,160],t:-30,a1:[56-d,F],a2:[52-d,F],f1:[184-d,166],f2:[180-d,166],fa1:-70,fa2:-70}})};
+S['Foam roll upper back']={roll:[78,177],sp:1300,ho:200,k:[0,1].map(i=>{const d=i?12:0,hip=[118+d,158],t=-96;const hd=al(hip,t,58);return {hip,t,hd:-96,a1:hd,a2:A(hd,[2,-2]),e1:[hip[0]-56,136],e2:[hip[0]-54,138],f1:[156,F],f2:[152,F]}})};
+S['Foam roll glutes']={roll:[96,177],sp:1300,ho:200,k:[0,1].map(i=>{const d=i?8:0;return {hip:[96+d,165],t:-22,a1:[66+d,F],a2:[62+d,F],f2:[150,F],f1:[136,138],k1:[146,152]}})};
+// ---------- desk / stretches ----------
+S['Half-kneeling hip flexor stretch']={sp:1600,ho:600,k:[0,1].map(i=>{const hip=[94+i*7,141+i*2],t=-2-i*4,s=sh(hip,t);return {hip,t,f2:[58,179],fa2:180,f1:[140,F],a1:[s[0]+2,s[1]-55],a2:[s[0],s[1]-55]}})};
+S['Figure-4 stretch']={sp:1400,ho:500,k:[0,1].map(i=>{const hip=[116,175];const fa=i?[150,150]:[150,F];const kn=i?[132,116]:[142,140];return sup(hip,{f2:fa,k2:kn,f1:[kn[0]-4,kn[1]-6],k1:[150,152],a1:[130,128+i*6],a2:[126,130+i*6],ad1:1,ad2:1})})};
+S['Hamstring floss']={sp:1100,ho:400,k:[0,1].map(i=>sup([116,175],{f2:[146,F],k1:[120,136],f1:i?[124,96]:[154,142],fa1:i?-90:-30,a1:[112,148],a2:[110,150],ad1:1,ad2:1}))};
+S['Doorway chest stretch']={wall:52,sp:1500,ho:600,k:[0,1].map(i=>({hip:[90+i*8,103],t:4+i*8,f1:[124,F],f2:[92,F],a1:[64,32],e1:[64,58],a2:[102,112]}))};
+S['Chin tucks']={zoom:[2.2,100,62],sp:900,ho:700,k:[{...st(),n:8},{...st(),hb:8,n:-10}]};
+S['Calf stretch at wall']={wall:166,sp:1500,ho:500,k:[0,1].map(i=>({hip:[106+i*6,110+i*2],t:22+i*4,a1:[164,76],a2:[164,80],f1:[136,F],f2:[60,F]}))};
+// ---------- cardio / power ----------
+S['Brisk walk']=walk(5);S['Brisk walk with hills']=walk(12);S['Easy walk']=walk(2);S['Walk']=walk(2);
+S['Jog']=jog;S['Continuous easy jog']=jog;
+S['Ankle bounces']=hop();S['Pogo hops']=hop();
+S['Jump rope']=rope();S['Jump']=rope();
+S['Rest']={sp:1800,ho:400,k:[onHips(st()),onHips({...st(),t:-2,n:-4})]};
+S['Snap-downs']={sp:420,ho:700,k:[{...st(),hip:[100,97],f1:[104,176],f2:[98,176],to1:[116,183],to2:[110,183],a1:[104,-2],a2:[100,-2]},{...st(),hip:[86,132],t:38,f1:[108,F],f2:[100,F],a1:[82,120],a2:[80,120]}]};
+S['Low skips']={sp:300,ho:60,k:[
+  {hip:[100,104],t:4,f1:[104,F],f2:[118,132],k2:[126,108],fa2:30,a1:[122,92],a2:[86,112]},
+  {hip:[100,98],t:4,j:6,f1:[100,F-4],f2:[100,F-10],fa1:30,a1:[104,112],a2:[100,112]},
+  {hip:[100,104],t:4,f2:[104,F],f1:[118,132],k1:[126,108],fa1:30,a2:[122,92],a1:[86,112]},
+  {hip:[100,98],t:4,j:6,f2:[100,F-4],f1:[100,F-10],fa2:30,a2:[104,112],a1:[100,112]}]};
+S['Rest']=S['Rest'];
+return S;
 })();
 {
 const iv=(j,w,R)=>[{h:'Warm-up',i:[{n:'Easy walk',t:300,c:'Loosen up, nose breathing.'}]},{h:R+' rounds',R,i:[{n:'Jog',t:j*60,c:'Slow enough to talk in full sentences.'},{n:'Walk',t:w*60,c:'Brisk walk, let breathing settle.'}]},{h:'Cool-down',i:[{n:'Easy walk',t:300,c:'Bring your heart rate down.'}]}];
@@ -330,7 +494,7 @@ const W=[
  {n:'Cat-cow',t:45,c:'Slow. Breathe with the movement.'},
  {n:'Hip circles',t:30,lr:['Clockwise','Counter-clockwise'],c:'Hands on hips, big slow circles.'},
  {n:'90/90 hip switches',t:60,c:'Sit tall, rotate both knees side to side.'},
- {n:'Open book',t:30,lr:1,c:'Lie on your side, open the top arm, eyes follow the hand.'},
+ {n:'Thoracic rotation',r:6,e:'each side',c:'On all fours, hand behind your head. Elbow down, then rotate it up to the ceiling.'},
  {n:'Couch stretch',t:45,lr:1,c:'Back knee at the wall. Squeeze the glute, ribs down.'},
  {n:'Knee-to-wall ankle rocks',t:30,lr:1,c:'Heel stays down, knee tracks over toes.'},
  {n:'Deep squat hold',t:60,c:'Heels down, chest up, knees out.'},
@@ -344,34 +508,50 @@ const W=[
  {n:'Glute bridge',r:12,c:'Squeeze the glutes, pause 1 s at the top.'},
  {n:'Figure-4 stretch',t:40,lr:1,c:'On your back, ankle over the other knee. Pull in gently, mild stretch only.'},
  {n:'Hamstring floss',r:10,e:'each side',c:'Hold behind the thigh, slowly straighten and bend the knee. No long holds.'},
- {n:'Open book',t:30,lr:1,c:'Open the top arm, eyes follow the hand.'},
+ {n:'Thoracic rotation',r:6,e:'each side',c:'On all fours, hand behind your head, rotate the elbow up to the ceiling.'},
  {n:'Doorway chest stretch',t:30,lr:1,c:'Forearm on the door frame, elbow at shoulder height, step through gently.'},
  {n:'Band pull-aparts',r:15,c:'Straight arms, squeeze the shoulder blades.'},
  {n:'Chin tucks',r:10,c:'Slide your head straight back, hold 2 s. Eyes level.'},
  {n:'Calf stretch at wall',t:30,lr:1,c:'Back heel down, back knee straight, lean into the wall.'},
  {n:'Deep squat hold',t:45,c:'Heels down, chest up. Hold something if you need to.'}]}]},
-{id:'kbl',n:'Kettlebell \u00b7 Easy',m:'25 min',tag:'Easy day · rotation',note:'10 kg. Smooth and controlled, never rushed. Round rest is automatic.',b:[
- {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Bell close around your head, ribs down.'},{n:'Hip hinge',r:10,c:'Hands on hips, push hips back, flat back.'},{n:'Goblet squat hold',t:30,c:'Sit deep, elbows push knees out.'}]},
- {h:'Rotation circuit',R:3,gap:15,rr:75,i:[
-  {n:'Goblet squat',r:10,c:'Chest up, full depth, drive through heels.'},
-  {n:'Around the world',r:8,e:'each way',c:'Pass the bell around your waist. Hips stay square.'},
-  {n:'Kettlebell deadlift',r:12,c:'Hinge, flat back, stand tall and squeeze.'},
-  {n:'Half-kneeling chop',r:8,e:'each side',c:'Bell by the horns, shoulder to opposite hip. Torso turns, hips don’t.'},
-  {n:'Figure 8',r:8,e:'each way',c:'Half squat, pass the bell between your legs in an 8.'},
-  {n:'One-arm row',r:10,e:'each side',c:'Pull to your hip, no twisting.'},
-  {n:'Dead bug',r:8,e:'each side',c:'Low back pressed to the floor. Slow.'}]},
- {h:'Finish',i:[{n:'Suitcase carry',s:2,r:'30 m',e:'each side',rest:30,c:'Bell at your side, stand tall, don’t lean.'}]}]},
-{id:'kbm',n:'Kettlebell \u00b7 Medium',m:'45 min',tag:'Strength B day',note:'RPE 6–7: finish each set with 3–4 reps left. Move to 16 kg when sets feel easy.',b:[
- {h:'Warm-up',gap:10,i:[{n:'Cat-cow',t:30,c:'Slow, breathe.'},{n:'Glute bridge',r:10,c:'Pause at the top.'},{n:'Band pull-aparts',r:15,c:'Squeeze shoulder blades.'},{n:'Kettlebell halo',r:5,e:'each way',c:'Ribs down, bell close.'},{n:'Jump rope',t:60,c:'Easy bounce, stay light.'}]},
- {h:'Strength',i:[
-  {n:'Kettlebell swing',s:4,r:12,rest:60,c:'Snap the hips. Bell floats to chest height.'},
-  {n:'Pull-ups',s:4,r:'½ max',rest:90,c:'Band if needed. Full hang, chin over bar.'},
-  {n:'Reverse lunge + twist',s:3,r:8,e:'each side',rest:60,c:'Bell at chest. Step back, rotate toward the front knee.'},
-  {n:'One-arm overhead press',s:3,r:8,e:'each side',rest:60,c:'Glutes and abs tight. Bicep ends by your ear.'},
-  {n:'Windmill',s:3,r:5,e:'each side',rest:45,c:'Bell locked overhead, eyes on it. Hips out, reach down slowly.'},
-  {n:'Single-leg glute bridge',s:3,r:10,e:'each side',rest:45,c:'Drive through the heel, hips level.'}]},
- {h:'Swing finisher',R:5,rr:30,i:[{n:'Swing intervals',t:30,c:'Strong steady swings, RPE 7. Stop if form slips.'}]},
- {h:'Legs and carry',i:[{n:'Wall sit',s:3,t:40,rest:45,c:'Thighs parallel, back flat on the wall.'},{n:'Suitcase carry',s:3,r:'30 m',e:'each side',rest:30,c:'Stand tall, don’t lean.'},{n:'Tibialis raises',s:2,r:15,rest:30,c:'Back to the wall, lift your toes.'}]}]},
+{id:'kbl',n:'Kettlebell \u00b7 Easy',m:'25 min',tag:'Learn the patterns',note:'10 kg. Learn the swing, the passes and the get-up. Smooth, never rushed.',b:[
+ {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Bell close around your head, ribs down.'},{n:'Around the world',r:8,e:'each way',c:'Pass the bell around your waist, hips stay square.'},{n:'Figure 8',r:6,e:'each way',c:'Half squat, pass the bell between your legs in an 8.'},{n:'Prying goblet squat',t:30,c:'Sit deep, elbows push the knees out, rock side to side.'}]},
+ {h:'Swing school',i:[{n:'Hip hinge',s:1,r:10,rest:20,c:'Push the hips back, flat back, shins stay vertical.'},{n:'Two-hand swing',s:5,r:10,rest:45,c:'Snap the hips. Arms are ropes, the bell floats to chest height.'}]},
+ {h:'Rotation and balance',R:3,gap:15,rr:60,i:[
+  {n:'Half-kneeling halo',r:5,e:'each way',c:'Squeeze the back glute, stay tall while the bell circles.'},
+  {n:'Half-kneeling chop',r:8,e:'each side',c:'Bell by the horns, shoulder to opposite hip. Torso turns, hips don\u2019t.'},
+  {n:'Single-leg balance pass',r:3,e:'each way, each leg',c:'Stand tall on one leg and pass the bell around your waist.'},
+  {n:'Goblet squat',r:8,c:'Chest up, full depth, drive through the heels.'},
+  {n:'Suitcase carry',r:'20 m',e:'each side',c:'Bell at your side, stand tall, don\u2019t lean.'}]},
+ {h:'Get-up practice',i:[{n:'Half get-up',s:2,r:3,e:'each side',rest:45,c:'Arm locked, eyes on the bell. Roll to the elbow, then the hand, then reverse slowly.'}]}]},
+{id:'kbm',n:'Kettlebell \u00b7 Medium',m:'45 min',tag:'Swings, cleans, get-ups',note:'Ballistics with one hand, catches, windmills and full get-ups. Finish each set with 2\u20133 good reps left.',b:[
+ {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Ribs down, bell close.'},{n:'Around the world',r:8,e:'each way',c:'Smooth hand-offs.'},{n:'Figure 8',r:6,e:'each way',c:'Stay low, flat back.'},{n:'Two-hand swing',r:10,c:'Easy power, find the rhythm.'}]},
+ {h:'Swings',i:[
+  {n:'One-arm swing',s:4,r:8,e:'each side',rest:45,c:'Shoulder packed, free arm relaxed. Snap the hips.'},
+  {n:'Hand-to-hand swing',s:3,r:10,rest:60,c:'Let go at the top where the bell floats, catch with the other hand.'}]},
+ {h:'Clean and press',i:[
+  {n:'Single-arm clean',s:3,r:5,e:'each side',rest:45,c:'Zip it up close, rotate the hand around the bell, soft landing in the rack.'},
+  {n:'Clean and press',s:3,r:5,e:'each side',rest:60,c:'Clean to the rack, glutes tight, press to lockout by your ear.'}]},
+ {h:'Rotation and balance',R:3,gap:15,rr:60,i:[
+  {n:'Figure 8 to hold',r:6,c:'Pass through the legs, then catch it at your chest.'},
+  {n:'Reverse lunge + twist',r:6,e:'each side',c:'Bell at the chest, step back and rotate toward the front knee.'},
+  {n:'Windmill',r:4,e:'each side',c:'Bell locked overhead, eyes on it. Hips out, slide the free hand down your leg.'},
+  {n:'Single-leg deadlift',r:6,e:'each side',c:'Hips square, reach long. Back off if the back of the thigh pulls above 3/10.'}]},
+ {h:'Get-up',i:[{n:'Turkish get-up',s:3,r:2,e:'each side',rest:60,c:'Slow. Roll, post, bridge, sweep the leg, stand. Reverse each step.'}]},
+ {h:'Finisher',i:[{n:'Swing intervals',s:5,t:30,rest:30,c:'Strong, steady two-hand swings. Stop if form slips.'},{n:'Rack carry',s:2,r:'30 m',e:'each side',rest:30,c:'Bell in the rack, wrist straight, walk tall.'}]}]},
+{id:'kbf',n:'Kettlebell \u00b7 Flow',m:'35 min',tag:'One continuous chain',note:'The bell never touches the floor during a flow round. Switch hands each round. Do Medium comfortably first.',b:[
+ {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Loosen the shoulders.'},{n:'Around the world',r:8,e:'each way',c:'Smooth hand-offs.'},{n:'Figure 8 to hold',r:6,c:'Pass, pass, catch at the chest.'},{n:'Two-hand swing',r:10,c:'Wake up the hips.'}]},
+ {h:'The flow',R:5,gap:0,rr:90,i:[
+  {n:'One-arm swing',r:5,c:'Start the chain. Last swing goes straight into the clean.'},
+  {n:'Single-arm clean',r:3,c:'Soft rack, no banging the forearm.'},
+  {n:'Clean and press',r:3,c:'Press from the rack, lower back to the rack.'},
+  {n:'Reverse lunge + twist',r:3,e:'each side',c:'Bell stays at the chest, twist over the front knee.'},
+  {n:'Windmill',r:2,c:'From the overhead lockout, hinge sideways, stand back up.'},
+  {n:'Figure 8 to hold',r:4,c:'Bring it down through the legs, catch at the chest.'},
+  {n:'Hand-to-hand swing',r:8,c:'Finish the round. Last catch switches the working hand.'}]},
+ {h:'Snatch',i:[{n:'One-arm snatch',s:3,r:5,e:'each side',rest:60,c:'Hike, pull high, punch through so the bell rolls over the wrist softly.'}]},
+ {h:'Get-up',i:[{n:'Turkish get-up',s:2,r:1,e:'each side, very slow',rest:45,c:'Own every position. Pause 2 s at each step.'}]},
+ {h:'Outdoor option, on grass',i:[{n:'Kettlebell flip (outdoors)',s:3,r:5,e:'each side',rest:45,c:'Only outside on grass, away from people. Small flip from the rack, catch the handle. Let it drop if a catch goes wrong.'}]}]},
 {id:'sta',n:'Strength A',m:'35 min',tag:'Strength A day',note:'Straight from your plan. RPE 6–7.',b:[
  {h:'Warm-up',gap:10,i:[{n:'Cat-cow',t:45,c:'Slow, breathe.'},{n:'Hip circles',t:30,lr:['Clockwise','Counter-clockwise'],c:'Big slow circles.'},{n:'Glute bridge',r:12,c:'Pause at the top.'},{n:'Band pull-aparts',r:15,c:'Squeeze shoulder blades.'}]},
  {h:'Strength',i:[
@@ -383,6 +563,45 @@ const W=[
   {n:'Calf raises (slow)',s:3,r:15,rest:45,c:'3 s up, 3 s down.'},
   {n:'Dead bug',s:3,r:8,e:'each side',rest:45,c:'Low back pressed down.'},
   {n:'Side plank',s:2,t:25,lr:1,rest:30,c:'Hips high, body in one line.'}]}]},
+{id:'roll',n:'Foam roller recovery',m:'10 min',tag:'Rest days, after runs',auto:1,note:'Slow rolls, about 1 cm a second. Pause on tight spots and breathe. Ease off anything sharp.',b:[{h:'Roll',gap:10,i:[
+ {n:'Foam roll quads',t:60,c:'Forearms down, roll from above the knee to the hip.'},
+ {n:'Foam roll outer thigh',t:45,lr:1,c:'Side of the thigh, top foot planted to take weight off.'},
+ {n:'Foam roll calves',t:45,lr:1,c:'Hands behind you, lift the hips, roll ankle to knee.'},
+ {n:'Foam roll glutes',t:40,lr:1,c:'Sit on the roller, ankle over the knee, lean into that side. Gentle.'},
+ {n:'Foam roll upper back',t:60,c:'Hands behind the head, hips up, roll the area between the shoulder blades.'},
+ {n:'Cat-cow',t:45,c:'Slow. Let the spine settle.'},
+ {n:'Deep squat hold',t:45,c:'Heels down, chest up.'}]}]},
+{id:'band',n:'Bands and wrist weights',m:'30 min',tag:'Upper body',note:'Pick a band you can move for 12 smooth reps. Wrist weights on for the raises and arm circles.',b:[
+ {h:'Warm-up',gap:10,i:[{n:'Band pull-aparts',r:15,c:'Straight arms, squeeze the shoulder blades.'},{n:'Arm circles',t:30,c:'Wrist weights on. Small circles, then bigger.'}]},
+ {h:'Pull and push',R:3,gap:15,rr:75,i:[
+  {n:'Band row',r:12,c:'Sit tall, band around your feet. Pull elbows back, squeeze.'},
+  {n:'Band chest press',r:12,c:'Band around your upper back. Press forward, don\u2019t shrug.'},
+  {n:'Band overhead press',r:10,c:'Stand on the band, press up without arching your back.'}]},
+ {h:'Arms and shoulders',R:2,gap:15,rr:60,i:[
+  {n:'Band curl',r:12,c:'Stand on the band, elbows pinned to your sides.'},
+  {n:'Band triceps extension',r:12,c:'Band under the back foot, elbows by your ears, straighten up.'},
+  {n:'Lateral raise',r:10,c:'Wrist weights. Raise to shoulder height, slow on the way down.'},
+  {n:'Front raise',r:10,c:'Wrist weights. Thumbs up, raise to eye level.'}]}]},
+{id:'glute',n:'Loop band glutes',m:'20 min',tag:'Hips and knees',note:'Band just above the knees. Keep pushing the knees out against it.',b:[
+ {h:'Activation',gap:10,i:[{n:'Banded glute bridge',r:15,c:'Push the knees out, squeeze 2 s at the top.'},{n:'Clamshell',r:12,e:'each side',c:'Feet together, open the top knee, hips don\u2019t roll back.'}]},
+ {h:'Circuit',R:3,gap:15,rr:60,i:[
+  {n:'Banded squat',r:12,c:'Knees track over the toes, push them out.'},
+  {n:'Lateral band walk',r:10,e:'steps each way',c:'Stay low, small steps, toes forward.'},
+  {n:'Banded glute bridge',r:12,c:'Drive through the heels.'},
+  {n:'Single-leg glute bridge',r:8,e:'each side',c:'Hips level.'}]}]},
+{id:'core1',n:'Core \u00b7 Easy',m:'15 min',tag:'Bracing and control',note:'Back stays flat on every move. Quality over reps.',b:[{h:'Core',gap:15,i:[
+ {n:'Dead bug',s:2,r:8,e:'each side',rest:30,c:'Low back pressed to the floor. Slow.'},
+ {n:'Bird dog',s:2,r:6,e:'each side',rest:30,c:'Opposite arm and leg, hips level, pause 2 s.'},
+ {n:'Plank',s:2,t:30,rest:30,c:'Elbows under shoulders, squeeze glutes, ribs down.'},
+ {n:'Side plank',s:2,t:20,lr:1,rest:30,c:'Hips high, body in one line.'},
+ {n:'Ab wheel rollout',s:2,r:5,rest:45,c:'From the knees. Roll out only as far as your back stays flat.'}]}]},
+{id:'core2',n:'Core \u00b7 Medium',m:'20 min',tag:'Ab roller and anti-lean',note:'Harder ranges. Stop a set when the low back starts to sag.',b:[{h:'Core',gap:15,i:[
+ {n:'Ab wheel rollout',s:3,r:8,rest:60,c:'From the knees, longer range. Pull back with the abs, not the hips.'},
+ {n:'Hollow hold',s:3,t:20,rest:40,c:'Low back down, arms and legs long and low.'},
+ {n:'Side plank',s:3,t:30,lr:1,rest:30,c:'Hips high, don\u2019t let them drop.'},
+ {n:'Bird dog',s:2,r:8,e:'each side',rest:30,c:'Reach long, no rotation.'},
+ {n:'Plank',s:2,t:45,rest:30,c:'Squeeze everything.'},
+ {n:'Suitcase carry',s:2,r:'30 m',e:'each side',rest:30,c:'Heavy side pulls you over, don\u2019t let it.'}]}]},
 {id:'run',n:'Run-walk',m:'25–35 min',tag:'Tue and Fri · Zone 2',auto:1,note:'Pick your week. Start an Outdoor Run on the watch too. Beeps tell you when to switch.',v:[
  {l:'Wk 1',b:[{h:'Walk',i:[{n:'Brisk walk',t:1680,c:'Zone 2: you can talk in full sentences.'}]}]},
  {l:'Wk 2',b:[{h:'Walk',i:[{n:'Brisk walk with hills',t:1800,c:'Include hills or stairs. Still full sentences.'}]}]},
@@ -395,8 +614,9 @@ const W=[
  {h:'Plyos',i:[{n:'Pogo hops',s:2,r:10,rest:45,c:'Stiff ankles, quick quiet bounces.'},{n:'Snap-downs',s:2,r:5,rest:45,c:'Arms up, snap into an athletic stance. Stick it.'},{n:'Low skips',s:2,r:'20 m',rest:45,c:'Light and rhythmic, tall posture.'}]}]}];
 const byId=Object.fromEntries(W.map(w=>[w.id,w]));
 const CATS=[
- {id:'mob',n:'Mobility',d:'Calm, loosen up',g:[{w:'mob'},{w:'desk'}]},
- {id:'str',n:'Strength',d:'Kettlebell and bodyweight',g:[{n:'Kettlebell',m:'Easy 25 min \u00b7 Medium 45 min',d:'Halos, around-the-worlds, chops, swings, windmills',lv:[['Easy','kbl'],['Medium','kbm']]},{w:'sta'}]},
+ {id:'mob',n:'Mobility',d:'Calm, loosen up',g:[{w:'mob'},{w:'desk'},{w:'roll'}]},
+ {id:'str',n:'Strength',d:'Kettlebell, bands, bodyweight',g:[{n:'Kettlebell',m:'Easy 25 \u00b7 Medium 45 \u00b7 Flow 35 min',d:'Swings, catches, cleans, windmills, get-ups, flows',lv:[['Easy','kbl'],['Medium','kbm'],['Flow','kbf']]},{w:'sta'},{w:'band'},{w:'glute'}]},
+ {id:'cor',n:'Core',d:'Brace and control',g:[{n:'Core',m:'Easy 15 \u00b7 Medium 20 min',d:'Dead bug, bird dog, planks, ab roller',lv:[['Easy','core1'],['Medium','core2']]}]},
  {id:'car',n:'Cardio',d:'Heart and lungs',g:[{w:'run'},{w:'rope'}]},
  {id:'pow',n:'Power',d:'Springy and quick',g:[{w:'plyo'}]}];
 const catOf={},grpOf={};CATS.forEach(c=>c.g.forEach(g=>(g.lv?g.lv.map(l=>l[1]):[g.w]).forEach(id=>{catOf[id]=c;if(g.lv)grpOf[id]=g})));
@@ -456,7 +676,7 @@ function home(){
 
 function listHTML(w,vi,cur){
   const bl=blocksOf(w,vi),{cards,first}=flat(bl,TM),ck=cur!=null&&cards[cur]?cards[cur].key.split('-').slice(0,2).join('-'):null;
-  return bl.map((b,bi)=>`<div class="blk"><h3>${b.h}${b.R>1&&!/round/.test(b.h)?' · '+b.R+' rounds':''}</h3>${b.i.map((it,k)=>`<button class="row${ck===bi+'-'+k?' cur':''}" data-i="${first[bi+'-'+k]}"><svg class="th" viewBox="0 0 200 200" aria-hidden="true">${thumb(it.n)}</svg><span class="nm">${it.n}</span><span>${amount(it)}</span></button>`).join('')}</div>`).join('');
+  return bl.map((b,bi)=>`<div class="blk"><h3>${b.h}${b.R>1&&!/round/.test(b.h)?' · '+b.R+' rounds':''}</h3>${b.i.map((it,k)=>`<button class="row${ck===bi+'-'+k?' cur':''}" data-i="${first[bi+'-'+k]}"><svg class="th" viewBox="-7 -14 214 214" aria-hidden="true">${thumb(it.n)}</svg><span class="nm">${it.n}</span><span>${amount(it)}</span></button>`).join('')}</div>`).join('');
 }
 
 function preview(id){
@@ -559,7 +779,7 @@ function anim(ts){
   const f=$('#fg');
   if(f&&$('#play').classList.contains('on')&&ts-lastF>33){
     lastF=ts;const n=f.dataset.n,o=poseOf(n);
-    if(f.dataset.d!==n){f.innerHTML='<svg viewBox="0 0 200 200" role="img" aria-label="'+n+'"></svg>';f.dataset.d=n;f.dataset.s=''}
+    if(f.dataset.d!==n){f.innerHTML='<svg viewBox="-7 -14 214 214" role="img" aria-label="'+n+'"></svg>';f.dataset.d=n;f.dataset.s=''}
     if(!RM||!f.dataset.s){f.firstChild.innerHTML=RM?thumb(n):FIG.frame(o,ts);f.dataset.s=1}
   }
   requestAnimationFrame(anim);

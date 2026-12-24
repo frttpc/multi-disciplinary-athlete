@@ -35,7 +35,7 @@ button:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
 .resume b{font-weight:600}
 .list{padding-block:8px 40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.c-mob{--c:light-dark(#4f7d62,#93c0a3)}.c-str{--c:light-dark(#a35f48,#d69a82)}.c-car{--c:light-dark(#46708f,#93b7d1)}.c-pow{--c:light-dark(#7a6290,#b9a3cc)}.c-cor{--c:light-dark(#8a6d2f,#d2b674)}
+.c-mob{--c:light-dark(#4f7d62,#93c0a3)}.c-str{--c:light-dark(#a35f48,#d69a82)}.c-car{--c:light-dark(#46708f,#93b7d1)}.c-pow{--c:light-dark(#7a6290,#b9a3cc)}.c-all{--c:light-dark(#5f6b3a,#b4bd84)}.c-cor{--c:light-dark(#8a6d2f,#d2b674)}
 .cat{margin-top:22px}
 .ch{font-size:28px;color:var(--c);display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
 .ch small{font-family:Barlow,sans-serif;font-size:15px;font-weight:500;color:var(--mute)}
@@ -260,6 +260,7 @@ function svg(q,o){
   const J=solve(q,o),f=J.f,c2=f?'ink':'far',jy=-(q.j??0);let s='',fr='',bk='';
   const pt=(a,b,k)=>lp(a,b,k);
   if(o.wall!=null)s+=`<rect x="${o.wall}" y="-14" width="10" height="${FL+14}" class="prop"/>`;
+  if(o.door!=null)s+=`<rect x="${o.door}" y="-14" width="10" height="${FL+14}" class="prop"/><circle cx="${o.door+2}" cy="-6" r="3.5" class="hd"/>`;
   if(o.bar!=null)s+=LN([o.barx0??60,o.bar],[o.barx1??150,o.bar],'propl',6);
   s+=`<line x1="-6" y1="${FL+1}" x2="206" y2="${FL+1}" class="floor"/>`;
   if(o.roll)s+=`<circle cx="${(q.ro??o.roll[0]).toFixed(1)}" cy="${o.roll[1]}" r="9" class="roll"/>`;
@@ -277,7 +278,7 @@ function svg(q,o){
   if(!f)g+=leg1;
   if(!(q.beh||o.beh))g+=arm1+(f?arm2:'');
   if(o.loop){const a=pt(J.k1,J.h1,.25),b=pt(J.k2,J.h2,.25);g+=f?LN(a,b,'loop',5):LN(add(a,[-6,0]),add(a,[6,0]),'loop',6)}
-  if(o.band)for(const [x,y] of o.band){const m={h1:J.w1,h2:J.w2,f1:J.a1,f2:J.a2,t1:J.t1,t2:J.t2,s1:J.s1,s2:J.s2,bk:add(J.neck,[-Math.cos(rad(J.t))*6,-Math.sin(rad(J.t))*6])};if(m[x]&&m[y])g+=LN(m[x],m[y],'band',3.5)}
+  if(o.band)for(const [x,y] of o.band){const m={h1:J.w1,h2:J.w2,f1:J.a1,f2:J.a2,t1:J.t1,t2:J.t2,s1:J.s1,s2:J.s2,bk:add(J.neck,[-Math.cos(rad(J.t))*6,-Math.sin(rad(J.t))*6]),an:o.door!=null?[o.door+2,-6]:null};if(m[x]&&m[y])g+=LN(m[x],m[y],'band',3.5)}
   if(o.kb&&!(q.beh||o.kbb))g+=bell(J,o,q);
   if(o.wheel){const m=lp(J.w1,J.w2,.5);g+=`<circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="9" class="roll"/><circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="3" class="hd"/>`}
   if(o.wt)for(const [w,e] of f?[[J.w1,J.e1],[J.w2,J.e2]]:[[J.w1,J.e1]]){const p=lp(w,e,.18);g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" class="wt"/>`}
@@ -485,6 +486,10 @@ S['Low skips']={sp:300,ho:60,k:[
   {hip:[100,104],t:4,f2:[104,F],f1:[118,132],k1:[126,108],fa1:30,a2:[122,92],a1:[86,112]},
   {hip:[100,98],t:4,j:6,f2:[100,F-4],f1:[100,F-10],fa2:30,a2:[104,112],a1:[100,112]}]};
 S['Rest']=S['Rest'];
+S['Band lat pulldown (door)']={door:168,band:[['an','h1']],sp:1000,ho:350,k:[0,1].map(i=>({hip:[108,141],t:-6,f1:[70,179],f2:[66,179],fa1:180,fa2:180,k1:[108,F],k2:[104,F],a1:i?[118,76]:[136,22],a2:i?[116,76]:[134,22],e1:i?[100,94]:null,e2:i?[98,94]:null}))};
+S['Band face pull (door)']={door:172,band:[['an','h1']],sp:900,ho:400,k:[0,1].map(i=>({...st(96,{f1:[106,F],f2:[84,F]}),t:-4,a1:i?[112,40]:[150,40],a2:i?[110,40]:[148,40],e1:i?[88,46]:null,e2:i?[86,46]:null}))};
+S['Band triceps pushdown (door)']={door:160,band:[['an','h1']],sp:900,ho:350,k:[0,1].map(i=>({...st(100,{f1:[108,F],f2:[94,F]}),t:6,a1:i?[110,118]:[122,74],a2:i?[108,118]:[120,74],e1:[104,86],e2:[102,86]}))};
+S['Band straight-arm pulldown (door)']={door:168,band:[['an','h1']],sp:1000,ho:350,k:[0,1].map(i=>({...st(96,{f1:[106,F],f2:[86,F]}),hip:[90,104],t:24,a1:i?[110,118]:[152,36],a2:i?[108,118]:[150,36]}))};
 return S;
 })();
 {
@@ -539,7 +544,7 @@ const W=[
   {n:'Single-leg deadlift',r:6,e:'each side',c:'Hips square, reach long. Back off if the back of the thigh pulls above 3/10.'}]},
  {h:'Get-up',i:[{n:'Turkish get-up',s:3,r:2,e:'each side',rest:60,c:'Slow. Roll, post, bridge, sweep the leg, stand. Reverse each step.'}]},
  {h:'Finisher',i:[{n:'Swing intervals',s:5,t:30,rest:30,c:'Strong, steady two-hand swings. Stop if form slips.'},{n:'Rack carry',s:2,r:'30 m',e:'each side',rest:30,c:'Bell in the rack, wrist straight, walk tall.'}]}]},
-{id:'kbf',n:'Kettlebell \u00b7 Flow',m:'35 min',tag:'One continuous chain',note:'The bell never touches the floor during a flow round. Switch hands each round. Do Medium comfortably first.',b:[
+{id:'kbf',n:'Kettlebell \u00b7 Flow',m:'35 min',tag:'Moves linked into one chain',note:'A flow links several moves into one continuous chain, like a routine: you go from swing to clean to press to lunge without putting the bell down. Switch hands each round. Do Medium comfortably first.',b:[
  {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Loosen the shoulders.'},{n:'Around the world',r:8,e:'each way',c:'Smooth hand-offs.'},{n:'Figure 8 to hold',r:6,c:'Pass, pass, catch at the chest.'},{n:'Two-hand swing',r:10,c:'Wake up the hips.'}]},
  {h:'The flow',R:5,gap:0,rr:90,i:[
   {n:'One-arm swing',r:5,c:'Start the chain. Last swing goes straight into the clean.'},
@@ -571,17 +576,34 @@ const W=[
  {n:'Foam roll upper back',t:60,c:'Hands behind the head, hips up, roll the area between the shoulder blades.'},
  {n:'Cat-cow',t:45,c:'Slow. Let the spine settle.'},
  {n:'Deep squat hold',t:45,c:'Heels down, chest up.'}]}]},
-{id:'band',n:'Bands and wrist weights',m:'30 min',tag:'Upper body',note:'Pick a band you can move for 12 smooth reps. Wrist weights on for the raises and arm circles.',b:[
+{id:'band',n:'Bands and wrist weights',m:'30 min',tag:'Upper body, door anchor',note:'Hook the band over the top of a closed door for pulldowns, face pulls and pushdowns. Pick a band you can move for 12 smooth reps. Wrist weights on for raises and arm circles.',b:[
  {h:'Warm-up',gap:10,i:[{n:'Band pull-aparts',r:15,c:'Straight arms, squeeze the shoulder blades.'},{n:'Arm circles',t:30,c:'Wrist weights on. Small circles, then bigger.'}]},
  {h:'Pull and push',R:3,gap:15,rr:75,i:[
-  {n:'Band row',r:12,c:'Sit tall, band around your feet. Pull elbows back, squeeze.'},
+  {n:'Band lat pulldown (door)',r:12,c:'Kneel facing the door. Pull elbows down to your ribs, chest up.'},
   {n:'Band chest press',r:12,c:'Band around your upper back. Press forward, don\u2019t shrug.'},
+  {n:'Band row',r:12,c:'Sit tall, band around your feet. Pull elbows back, squeeze.'},
   {n:'Band overhead press',r:10,c:'Stand on the band, press up without arching your back.'}]},
  {h:'Arms and shoulders',R:2,gap:15,rr:60,i:[
+  {n:'Band face pull (door)',r:15,c:'Pull to your forehead, elbows high and wide, squeeze the upper back.'},
   {n:'Band curl',r:12,c:'Stand on the band, elbows pinned to your sides.'},
-  {n:'Band triceps extension',r:12,c:'Band under the back foot, elbows by your ears, straighten up.'},
+  {n:'Band triceps pushdown (door)',r:12,c:'Elbows stay at your sides, push down until the arms are straight.'},
   {n:'Lateral raise',r:10,c:'Wrist weights. Raise to shoulder height, slow on the way down.'},
   {n:'Front raise',r:10,c:'Wrist weights. Thumbs up, raise to eye level.'}]}]},
+{id:'mix',n:'All-around full body',m:'40 min',tag:'Kettlebell, bands, core',note:'A bit of everything: kettlebell, door band, loop band and ab roller in two circuits. Set the gear up before you start.',b:[
+ {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Loosen the shoulders.'},{n:'Band pull-aparts',r:15,c:'Squeeze the shoulder blades.'},{n:'Banded squat',r:10,c:'Loop band above the knees, push them out.'},{n:'Two-hand swing',r:10,c:'Wake up the hips.'}]},
+ {h:'Circuit A',R:3,gap:15,rr:75,i:[
+  {n:'Goblet squat',r:10,c:'Chest up, full depth.'},
+  {n:'Band lat pulldown (door)',r:12,c:'Elbows down to the ribs, chest up.'},
+  {n:'Clean and press',r:5,e:'each side',c:'Clean to the rack, press to lockout.'},
+  {n:'Banded glute bridge',r:12,c:'Knees out, squeeze 2 s at the top.'},
+  {n:'Ab wheel rollout',r:6,c:'From the knees, back stays flat.'}]},
+ {h:'Circuit B',R:3,gap:15,rr:60,i:[
+  {n:'One-arm swing',r:8,e:'each side',c:'Snap the hips, shoulder packed.'},
+  {n:'Band chest press',r:12,c:'Band around your upper back, press forward.'},
+  {n:'Lateral band walk',r:10,e:'steps each way',c:'Stay low, small steps.'},
+  {n:'Band face pull (door)',r:15,c:'Elbows high and wide.'},
+  {n:'Side plank',t:20,lr:1,c:'Hips high, body in one line.'}]},
+ {h:'Finish',i:[{n:'Suitcase carry',s:2,r:'30 m',e:'each side',rest:30,c:'Stand tall, don\u2019t lean.'},{n:'Foam roll quads',s:1,t:60,c:'Slow rolls to cool down.'}]}]},
 {id:'glute',n:'Loop band glutes',m:'20 min',tag:'Hips and knees',note:'Band just above the knees. Keep pushing the knees out against it.',b:[
  {h:'Activation',gap:10,i:[{n:'Banded glute bridge',r:15,c:'Push the knees out, squeeze 2 s at the top.'},{n:'Clamshell',r:12,e:'each side',c:'Feet together, open the top knee, hips don\u2019t roll back.'}]},
  {h:'Circuit',R:3,gap:15,rr:60,i:[
@@ -614,6 +636,7 @@ const W=[
  {h:'Plyos',i:[{n:'Pogo hops',s:2,r:10,rest:45,c:'Stiff ankles, quick quiet bounces.'},{n:'Snap-downs',s:2,r:5,rest:45,c:'Arms up, snap into an athletic stance. Stick it.'},{n:'Low skips',s:2,r:'20 m',rest:45,c:'Light and rhythmic, tall posture.'}]}]}];
 const byId=Object.fromEntries(W.map(w=>[w.id,w]));
 const CATS=[
+ {id:'all',n:'All-around',d:'Everything in one session',g:[{w:'mix'}]},
  {id:'mob',n:'Mobility',d:'Calm, loosen up',g:[{w:'mob'},{w:'desk'},{w:'roll'}]},
  {id:'str',n:'Strength',d:'Kettlebell, bands, bodyweight',g:[{n:'Kettlebell',m:'Easy 25 \u00b7 Medium 45 \u00b7 Flow 35 min',d:'Swings, catches, cleans, windmills, get-ups, flows',lv:[['Easy','kbl'],['Medium','kbm'],['Flow','kbf']]},{w:'sta'},{w:'band'},{w:'glute'}]},
  {id:'cor',n:'Core',d:'Brace and control',g:[{n:'Core',m:'Easy 15 \u00b7 Medium 20 min',d:'Dead bug, bird dog, planks, ab roller',lv:[['Easy','core1'],['Medium','core2']]}]},

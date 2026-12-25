@@ -232,8 +232,8 @@ function ik(r,e,L1,L2,s){
 function base(q,o){
   const f=o.v==='f',t=q.t??0,hip=q.hip,u=U(t),neck=add(hip,u,TS),fw=[Math.cos(rad(t)),Math.sin(rad(t))];
   const hd=q.hd!=null?q.hd:t+(q.n??0),head=add(add(neck,U(hd),HD),[-(q.hb??0),0]);
-  const pw=[Math.cos(rad(q.pt??t*.2)),Math.sin(rad(q.pt??t*.2))],sh=add(neck,u,-3),s1=f?add(sh,fw,-13):sh,s2=f?add(sh,fw,13):sh,h1=f?add(hip,pw,-8):hip,h2=f?add(hip,pw,8):hip;
-  return {f,t,hip,neck,head,s1,s2,h1,h2,c:q.c??0};
+  const tw=q.tw??0,pw=[Math.cos(rad(q.pt??t*.2)),Math.sin(rad(q.pt??t*.2))],sh=add(neck,u,-3),s1=f?add(sh,fw,-13):add(sh,fw,11*tw),s2=f?add(sh,fw,13):add(sh,fw,-11*tw),h1=f?add(hip,pw,-8):hip,h2=f?add(hip,pw,8):hip;
+  return {f,t,hip,neck,head,s1,s2,h1,h2,c:q.c??0,tw};
 }
 function solve(q,o){
   const B=base(q,o),f=B.f,J={...B};
@@ -246,7 +246,7 @@ function solve(q,o){
   return J;
 }
 const KEYS=['hip','a1','a2','f1','f2','e1','e2','k1','k2','to1','to2'];
-const NUM=['t','n','hd','hb','c','fa1','fa2','j','ad1','ad2','ld1','ld2','rp','ro','wx','kbl'];
+const NUM=['t','n','hd','hb','c','fa1','fa2','j','ad1','ad2','ld1','ld2','rp','ro','wx','kbl','tw'];
 function mix(A,B,u,o){
   const q={};
   for(const k of NUM){if(A[k]==null&&B[k]==null)continue;let a=A[k]??B[k]??0,b=B[k]??A[k]??0;if(k==='rp'&&b<a)b+=360;q[k]=lerp(a,b,u)}
@@ -289,6 +289,7 @@ function svg(q,o){
   if(o.kb&&(q.beh||o.kbb))bk+=bell(J,o,q);
   g+=bk+torso(J,12);
   if(f)g+=LN(J.s1,J.s2,'ink',9)+LN(J.h1,J.h2,'ink',9);
+  else if(J.tw>.05)g+=LN(J.s1,J.s2,'ink',9);
   g+=`<circle cx="${J.head[0].toFixed(1)}" cy="${J.head[1].toFixed(1)}" r="${HR}" class="hd"/>`;
   if(!f)g+=leg1;
   if(!(q.beh||o.beh))g+=arm1+(f?arm2:'');
@@ -415,9 +416,13 @@ S['Dead bug']={sp:1100,ho:400,k:[
   sup([118,175],{a1:[14,168],a2:[72,122],f1:[196,166],f2:[154,132],ld1:1,ld2:1})]};
 S['Suitcase carry']={...walk(0),kb:'h1',k:walk(0).k.map(q=>({...q,a1:[102,113]}))};
 S['Rack carry']={...walk(0),kb:'h1',k:walk(0).k.map(q=>({...q,...rack(q.hip,0)}))};
-S['Reverse lunge + twist']={kb:'both',sp:1000,ho:350,k:[
-  goblet({...st(),f1:[110,F],f2:[104,F]}),
-  {hip:[92,140],t:4,f1:[124,F],f2:[56,179],fa2:-10,to2:[66,183],a1:[136,104],a2:[132,104]}]};
+{const L={hip:[96,141],t:2,f2:[122,F],f1:[58,178],fa1:-12,to1:[69,183],ld1:1};const gc=q=>goblet(q);
+S['Reverse lunge + twist']={kb:'both',zoom:[1.2,98,112],sp:850,ho:420,k:[
+  gc({...st(),f2:[106,F],f1:[100,F]}),
+  gc({...L}),
+  {...L,tw:1.2,n:22,a1:[142,130],a2:[138,132],e1:[126,104],e2:[114,104]},
+  gc({...L}),
+  gc({...st(),f2:[106,F],f1:[100,F]})]};}
 const sldl=i=>{const hip=i?[86,106]:[100,102],t=i?84:0;return {hip,t,f1:[103,F],f2:i?[8,100]:[100,F-1],fa2:i?90:0,ld2:i?-1:1,a1:i?[120,150]:[106,112],a2:i?[118,140]:[98,112]}};
 S['Single-leg deadlift']={kb:'h1',sp:1300,ho:400,k:[sldl(0),sldl(1)]};
 const sbp=[{a1:[100,114],a2:[100,114]},{a1:[124,100],a2:[128,100]},{a1:[100,100],a2:[100,100],beh:1},{a1:[72,100],a2:[76,100]}];
@@ -545,7 +550,7 @@ const W=[
   {n:'Suitcase carry',r:'20 m',e:'each side',c:'Bell at your side, stand tall, don\u2019t lean.'}]},
  {h:'Get-up practice',i:[{n:'Half get-up',s:2,r:3,e:'each side',rest:45,c:'Arm locked, eyes on the bell. Roll to the elbow, then the hand, then reverse slowly.'}]}]},
 {id:'kbm',n:'Kettlebell \u00b7 Medium',m:'45 min',tag:'Swings, cleans, get-ups',note:'Ballistics with one hand, catches, windmills and full get-ups. Finish each set with 2\u20133 good reps left.',b:[
- {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Ribs down, bell close.'},{n:'Around the world',r:8,e:'each way',c:'Smooth hand-offs.'},{n:'Figure 8',r:6,e:'each way',c:'Stay low, flat back.'},{n:'Two-hand swing',r:10,c:'Easy power, find the rhythm.'}]},
+ {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Ribs down, bell close.'},{n:'Around the world',r:8,e:'each way',c:'Smooth hand-offs.'},{n:'Figure 8 to hold',r:6,c:'Pass, pass, catch at the chest.'},{n:'Two-hand swing',r:10,c:'Easy power, find the rhythm.'}]},
  {h:'Swings',i:[
   {n:'One-arm swing',s:4,r:8,e:'each side',rest:45,c:'Shoulder packed, free arm relaxed. Snap the hips.'},
   {n:'Hand-to-hand swing',s:3,r:10,rest:60,c:'Let go at the top where the bell floats, catch with the other hand.'}]},
@@ -553,18 +558,19 @@ const W=[
   {n:'Single-arm clean',s:3,r:5,e:'each side',rest:45,c:'Zip it up close, rotate the hand around the bell, soft landing in the rack.'},
   {n:'Clean and press',s:3,r:5,e:'each side',rest:60,c:'Clean to the rack, glutes tight, press to lockout by your ear.'}]},
  {h:'Rotation and balance',R:3,gap:15,rr:60,i:[
-  {n:'Figure 8 to hold',r:6,c:'Pass through the legs, then catch it at your chest.'},
-  {n:'Reverse lunge + twist',r:6,e:'each side',c:'Bell at the chest, step back and rotate toward the front knee.'},
+  {n:'Single-leg balance pass',r:3,e:'each way, each leg',c:'Stand tall on one leg and pass the bell around your waist.'},
+  {n:'Reverse lunge + twist',r:6,e:'each side',c:'Hold the bell at your chest, step back into a lunge, turn your chest toward the front knee, turn back, step up.'},
   {n:'Windmill',r:4,e:'each side',c:'Bell locked overhead, eyes on it. Hips out, slide the free hand down your leg.'},
   {n:'Single-leg deadlift',r:6,e:'each side',c:'Hips square, reach long. Back off if the back of the thigh pulls above 3/10.'}]},
  {h:'Get-up',i:[{n:'Turkish get-up',s:3,r:2,e:'each side',rest:60,c:'Slow. Roll, post, bridge, sweep the leg, stand. Reverse each step.'}]},
  {h:'Finisher',i:[{n:'Swing intervals',s:5,t:30,rest:30,c:'Strong, steady two-hand swings. Stop if form slips.'},{n:'Rack carry',s:2,r:'30 m',e:'each side',rest:30,c:'Bell in the rack, wrist straight, walk tall.'}]}]},
 {id:'kbf',n:'Kettlebell \u00b7 Flow',m:'40 min',tag:'Moves linked into one chain',note:'A flow links several moves into one continuous chain, like a routine: swing, clean, press, windmill and more without putting the bell down. 6 rounds, so each hand gets 3. The last move switches hands for you. Do Medium comfortably first.',b:[
- {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Loosen the shoulders.'},{n:'Around the world',r:8,e:'each way',c:'Smooth hand-offs.'},{n:'Figure 8',r:6,e:'each way',c:'Stay low, flat back.'},{n:'Two-hand swing',r:10,c:'Wake up the hips.'}]},
+ {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Loosen the shoulders.'},{n:'Around the world',r:8,e:'each way',c:'Smooth hand-offs.'},{n:'Figure 8 to hold',r:6,c:'Pass, pass, catch at the chest.'},{n:'Two-hand swing',r:10,c:'Wake up the hips.'}]},
  {h:'The flow',R:6,gap:0,rr:75,i:[
   {n:'One-arm swing',r:5,c:'Start the chain. The last swing goes straight into the clean.'},
   {n:'Single-arm clean',r:3,c:'Soft landing in the rack, no banging the forearm.'},
   {n:'Clean and press',r:3,c:'Press from the rack, lower back to the rack.'},
+  {n:'Reverse lunge + twist',r:2,e:'each side',c:'Hold the bell at your chest, step back into a lunge, turn your chest toward the front knee, turn back, step up.'},
   {n:'Windmill',r:2,c:'From the overhead lockout, push the hips out and slide the free hand down your leg.'},
   {n:'Single-leg deadlift',r:3,c:'Lower the bell from overhead, stand on the same-side leg, hinge with the bell hanging.'},
   {n:'Around the world',r:3,e:'each way',c:'Pass the bell around your waist, both hands take turns.'},

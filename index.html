@@ -700,8 +700,8 @@ let HAVE=new Set(ls.get('kb_eq')??EQ.map(e=>e[0])),eqOpen=false;
 const okW=id=>[...needOf(byId[id])].every(e=>HAVE.has(e));
 function home(){
   const d=new Date().getDay(),[line,ids]=DAY[d];
-  $('#today').textContent='Today is '+line;
-  const pill=on=>on?'<span class="pill">Today</span>':'';
+  $('#today').textContent='Tap one to follow it step by step.';
+  const pill=()=>'';
   const card=w=>{const its=[...new Set(blocksOf(w,0).flatMap(b=>b.i.map(i=>i.n)))];
     return `<button class="wc" data-w="${w.id}"><div class="top"><h2>${w.n}</h2>${pill(ids.includes(w.id))}</div><div class="meta">${w.m} \u00b7 ${w.tag}</div><div class="moves">${w.v?'Week 1 to 8 progressions, timed intervals':its.join(', ')}</div></button>`};
   const grp=g=>`<div class="wc"><div class="top"><h2>${g.n}</h2>${pill(g.lv.some(l=>ids.includes(l[1])))}</div><div class="meta">${g.m}</div><div class="moves">${g.d}</div><div class="lvs">${g.lv.map(([l,id])=>`<button class="lv" data-w="${id}">${l}<small>${byId[id].m}</small></button>`).join('')}</div></div>`;

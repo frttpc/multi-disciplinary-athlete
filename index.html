@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Workouts">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111316">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>Workout Follow-Along</title>
@@ -34,6 +36,10 @@ button:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
 .hero h1{font-size:clamp(40px,9vw,56px);padding-top:8px}
 .hero p{margin:6px 0 18px;font-weight:600;font-size:17px}
 .bell{width:clamp(96px,26vw,150px);height:auto;display:block;margin-bottom:-14px}
+.eqb{margin-top:12px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px;text-align:left}
+.eqb small{color:var(--mute);font-weight:500;font-size:14px}
+.eqp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.eqp p{width:100%;margin:0;color:var(--mute);font-size:14px}
 .resume{margin:18px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;width:100%;text-align:left;min-height:56px}
 .resume b{font-weight:600}
 .list{padding-block:8px 40px}
@@ -156,8 +162,9 @@ svg line,svg polyline{stroke-linecap:round;stroke-linejoin:round;fill:none}
   </header>
   <main class="pad"><div class="wrap">
     <div id="resume"></div>
+    <div id="eqbox"></div>
     <div class="list" id="list"></div>
-    <p class="foot">From your Hybrid Athlete plan, Phase 1. Stop if you feel chest pain, faintness or sharp joint pain above 3/10. Timers are off until you switch them on. Works offline once opened.</p>
+    <p class="foot">Stop if you feel chest pain, faintness or sharp joint pain above 3/10. Timers are off until you switch them on. Works offline once opened.</p>
   </div></main>
 </section>
 
@@ -522,7 +529,7 @@ const W=[
  {n:'Chin tucks',r:10,c:'Slide your head straight back, hold 2 s. Eyes level.'},
  {n:'Calf stretch at wall',t:30,lr:1,c:'Back heel down, back knee straight, lean into the wall.'},
  {n:'Deep squat hold',t:45,c:'Heels down, chest up. Hold something if you need to.'}]}]},
-{id:'kbl',n:'Kettlebell \u00b7 Easy',m:'25 min',tag:'Learn the patterns',note:'10 kg. Learn the swing, the passes and the get-up. Smooth, never rushed.',b:[
+{id:'kbl',n:'Kettlebell \u00b7 Easy',m:'25 min',tag:'Learn the patterns',note:'Use a light bell (8\u201312 kg). Learn the swing, the passes and the get-up. Smooth, never rushed.',b:[
  {h:'Warm-up',gap:10,i:[{n:'Kettlebell halo',r:5,e:'each way',c:'Bell close around your head, ribs down.'},{n:'Around the world',r:8,e:'each way',c:'Pass the bell around your waist, hips stay square.'},{n:'Figure 8',r:6,e:'each way',c:'Half squat, pass the bell between your legs in an 8.'},{n:'Prying goblet squat',t:30,c:'Sit deep, elbows push the knees out, rock side to side.'}]},
  {h:'Swing school',i:[{n:'Hip hinge',s:1,r:10,rest:20,c:'Push the hips back, flat back, shins stay vertical.'},{n:'Two-hand swing',s:5,r:10,rest:45,c:'Snap the hips. Arms are ropes, the bell floats to chest height.'}]},
  {h:'Rotation and balance',R:3,gap:15,rr:60,i:[
@@ -560,7 +567,7 @@ const W=[
  {h:'Snatch',i:[{n:'One-arm snatch',s:3,r:5,e:'each side',rest:60,c:'Hike, pull high, punch through so the bell rolls over the wrist softly.'}]},
  {h:'Get-up',i:[{n:'Turkish get-up',s:2,r:1,e:'each side, very slow',rest:45,c:'Own every position. Pause 2 s at each step.'}]},
  {h:'Outdoor option, on grass',i:[{n:'Kettlebell flip (outdoors)',s:3,r:5,e:'each side',rest:45,c:'Only outside on grass, away from people. Small flip from the rack, catch the handle. Let it drop if a catch goes wrong.'}]}]},
-{id:'sta',n:'Strength A',m:'35 min',tag:'Strength A day',note:'Straight from your plan. RPE 6–7.',b:[
+{id:'sta',n:'Strength A',m:'35 min',tag:'Strength A day',note:'Classic full-body strength. Finish each set with 3\u20134 reps left.',b:[
  {h:'Warm-up',gap:10,i:[{n:'Cat-cow',t:45,c:'Slow, breathe.'},{n:'Hip circles',t:30,lr:['Clockwise','Counter-clockwise'],c:'Big slow circles.'},{n:'Glute bridge',r:12,c:'Pause at the top.'},{n:'Band pull-aparts',r:15,c:'Squeeze shoulder blades.'}]},
  {h:'Strength',i:[
   {n:'Goblet squat',s:3,r:'10–12',rest:75,c:'Chest up, full depth.'},
@@ -684,6 +691,13 @@ const unit=c=>(/m$/.test(String(c.r))?'':'reps')+(c.e?' '+c.e:'');
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0)}
 function tmLabel(){document.querySelectorAll('[data-act=tmode]').forEach(b=>{b.textContent=TM?'Timers on':'Timers off';b.setAttribute('aria-pressed',TM)});$('#sndb').style.display=TM?'':'none'}
 
+const EQ=[['kb','Kettlebell'],['band','Resistance band'],['door','Door anchor'],['loop','Loop band'],['roll','Foam roller'],['wheel','Ab roller'],['wt','Wrist weights'],['rope','Jump rope']];
+const KBX=new Set(['Around the world','Clean and press','Figure 8','Figure 8 to hold','Goblet squat','Half get-up','Half-kneeling chop','Half-kneeling halo','Hand-to-hand swing','Kettlebell Romanian deadlift','Kettlebell flip (outdoors)','Kettlebell halo','One-arm row','One-arm snatch','One-arm swing','Prying goblet squat','Rack carry','Reverse lunge + twist','Single-arm clean','Single-leg balance pass','Single-leg deadlift','Suitcase carry','Swing intervals','Turkish get-up','Two-hand swing','Windmill','Kettlebell deadlift','One-arm overhead press','Kettlebell swing']);
+const eqOf=n=>/^Foam roll/.test(n)?['roll']:/\(door\)$/.test(n)?['band','door']:/^Band /.test(n)?['band']:/^(Banded |Clamshell|Lateral band walk)/.test(n)?['loop']:n==='Ab wheel rollout'?['wheel']:/^(Arm circles|Lateral raise|Front raise)$/.test(n)?['wt']:n==='Jump'?['rope']:KBX.has(n)?['kb']:[];
+const OPTW={mob:['Kettlebell halo','Band pull-aparts'],desk:['Band pull-aparts'],core2:['Suitcase carry']};
+const needOf=w=>{const s=new Set();for(const b of (w.v?w.v.flatMap(v=>v.b):w.b))for(const i of b.i)if(!(OPTW[w.id]||[]).includes(i.n))eqOf(i.n).forEach(e=>s.add(e));return s};
+let HAVE=new Set(ls.get('kb_eq')??EQ.map(e=>e[0])),eqOpen=false;
+const okW=id=>[...needOf(byId[id])].every(e=>HAVE.has(e));
 function home(){
   const d=new Date().getDay(),[line,ids]=DAY[d];
   $('#today').textContent='Today is '+line;
@@ -691,7 +705,10 @@ function home(){
   const card=w=>{const its=[...new Set(blocksOf(w,0).flatMap(b=>b.i.map(i=>i.n)))];
     return `<button class="wc" data-w="${w.id}"><div class="top"><h2>${w.n}</h2>${pill(ids.includes(w.id))}</div><div class="meta">${w.m} \u00b7 ${w.tag}</div><div class="moves">${w.v?'Week 1 to 8 progressions, timed intervals':its.join(', ')}</div></button>`};
   const grp=g=>`<div class="wc"><div class="top"><h2>${g.n}</h2>${pill(g.lv.some(l=>ids.includes(l[1])))}</div><div class="meta">${g.m}</div><div class="moves">${g.d}</div><div class="lvs">${g.lv.map(([l,id])=>`<button class="lv" data-w="${id}">${l}<small>${byId[id].m}</small></button>`).join('')}</div></div>`;
-  $('#list').innerHTML=CATS.map(c=>`<section class="cat c-${c.id}"><h2 class="ch">${c.n}<small>${c.d}</small></h2><div class="grid">${c.g.map(g=>g.lv?grp(g):card(byId[g.w])).join('')}</div></section>`).join('');
+  const shown=c=>c.g.map(g=>g.lv?(g.lv.some(l=>okW(l[1]))?grp({...g,lv:g.lv.filter(l=>okW(l[1]))}):''):okW(g.w)?card(byId[g.w]):'').join('');
+  $('#list').innerHTML=CATS.map(c=>{const h=shown(c);return h?`<section class="cat c-${c.id}"><h2 class="ch">${c.n}<small>${c.d}</small></h2><div class="grid">${h}</div></section>`:''}).join('');
+  const hid=W.filter(w=>!okW(w.id)).length;
+  $('#eqbox').innerHTML=`<button class="eqb" data-act="eq" aria-expanded="${eqOpen}"><span>My equipment <small>${HAVE.size} of ${EQ.length}${hid?' \u00b7 '+hid+' workouts hidden':''}</small></span><span>${eqOpen?'Done':'Edit'}</span></button>${eqOpen?`<div class="eqp"><p>Tap what you don\u2019t have. Workouts that need it are hidden.</p>${EQ.map(([k,l])=>`<button class="chip" data-eq="${k}" aria-pressed="${HAVE.has(k)}">${l}</button>`).join('')}</div>`:''}`;
   document.body.className='';
   const sv=ls.get('kb_run');
   if(sv&&byId[sv.id]&&Date.now()-sv.at<6*3600e3){const w=byId[sv.id],n=flat(blocksOf(w,sv.vi),!!sv.tm).cards.length;
@@ -813,12 +830,14 @@ function anim(ts){
 requestAnimationFrame(anim);
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-act],[data-w],[data-v],[data-i]');if(!t)return;
+  const t=e.target.closest('[data-act],[data-w],[data-v],[data-i],[data-eq]');if(!t)return;
+  if(t.dataset.eq){const k=t.dataset.eq;HAVE.has(k)?HAVE.delete(k):HAVE.add(k);ls.set('kb_eq',[...HAVE]);home();return}
   if(t.dataset.w){preview(t.dataset.w);return}
   if(t.dataset.v){curV=+t.dataset.v;ls.set('kb_v_'+curW.id,curV);preview(curW.id);return}
   if(t.dataset.i!=null&&!t.dataset.act){const i=+t.dataset.i;if($('#sheet').classList.contains('on')){$('#sheet').classList.remove('on');enter(i,false)}else start(curW,curV,i);return}
   const a=t.dataset.act;
   if(a==='home')home();
+  else if(a==='eq'){eqOpen=!eqOpen;home()}
   else if(a==='start')start(curW,curV,0);
   else if(a==='resume'){const sv=ls.get('kb_run');curW=byId[sv.id];curV=sv.vi;TM=!!sv.tm;start(curW,sv.vi,sv.i,sv.t0,sv.sets)}
   else if(a==='exit'){S.run=false;S.mini=null;home()}
